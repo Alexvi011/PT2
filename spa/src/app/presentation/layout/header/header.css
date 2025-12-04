@@ -1,0 +1,11 @@
+.avatar {
+	vertical-align: middle;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50% !important;
+}
+
+.logo_asa {
+	width: 100%;
+	height: 57.5px;
+}

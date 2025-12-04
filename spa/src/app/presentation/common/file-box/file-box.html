@@ -1,0 +1,92 @@
+<div class="input-group">
+	<label for="{{ id }}" class="form-control cursor-pointer">
+		{{ inputText }}
+	</label>
+	<input
+		#file
+		type="file"
+		name="file"
+		id="{{ id }}"
+		(change)="onSetFile(file.files)"
+		accept="{{ acceptContentType }}"
+		placeholder="{{
+			configuration.language.placeholder.fileUpload + '. (' + acceptExtensions + ')'
+		}}"
+		[multiple]="multiselect"
+		[disabled]="disabled"
+		[required]="required"
+		class="visually-hidden"
+	/>
+
+	<button
+		type="button"
+		class="btn btn-info"
+		[disabled]="!hasFile || disabled"
+		(click)="onOpenModal(modalPreview)"
+	>
+		<span class="visually-hidden">
+			{{ configuration.language.button.preview }}
+		</span>
+		<i class="bi bi-aspect-ratio"></i>
+	</button>
+
+	<button
+		type="button"
+		class="btn btn-danger"
+		[disabled]="!hasFile || disabled"
+		(click)="onDeleteFile(); file.files = null; file.value = ''"
+	>
+		<span class="visually-hidden">
+			{{ configuration.language.button.delete }}
+		</span>
+		<i class="bi bi-trash2-fill"></i>
+	</button>
+</div>
+
+<span class="invalid-feedback" [class.d-block]="!isValidSize">
+	{{ configuration.language.feedback.structure.fileSize }}
+</span>
+
+<ng-template #modalPreview let-d="dismiss">
+	<div class="modal-header">
+		<span class="fw-semibold">
+			{{ configuration.language.title.preview }}
+		</span>
+		<button type="button" class="btn modal-btn-close" aria-label="Close" (click)="d()">
+			<span class="visually-hidden">X</span>
+			<i class="bi bi-x-lg"></i>
+		</button>
+	</div>
+	<div class="modal-body d-flex justify-content-center">
+		@switch (type) {
+			@case ("image") {
+				<div class="preview-container">
+					@if (!multiselect) {
+						<img [src]="urlSingle" alt="selection" class="preview-content rounded" loading="lazy" />
+					} @else {
+						<div class="preview-container">
+							<app-carousel-box [images]="urlMulti" />
+						</div>
+					}
+				</div>
+			}
+			@case ("video") {
+				<div class="preview-container">
+					<video
+						[src]="urlSingle"
+						alt="video"
+						class="preview-content rounded"
+						loading="lazy"
+						controls
+						[controlsList]="'nodownload'"
+					></video>
+				</div>
+			}
+			@case ("pdf") {
+				<div class="preview-container">
+					<embed [src]="urlSingle" type="application/pdf" class="preview-content rounded" />
+				</div>
+			}
+		}
+	</div>
+</ng-template>

@@ -1,0 +1,44 @@
+<div ngbDropdown>
+	<button
+		id="dropdown-toggle-menu"
+		type="button"
+		ngbDropdownToggle
+		class="btn btn-dark"
+		data-bs-toggle="dropdown"
+		data-bs-auto-close="inside"
+		aria-expanded="false"
+	>
+		<span class="visually-hidden">
+			{{ configuration.language.button.menu }}
+		</span>
+		<i class="bi bi-list fs-4"></i>
+	</button>
+	<ul ngbDropdownMenu class="dropdown-menu-dark">
+		@for (m of viewModel.menu; track $index) {
+			<li>
+				<h6 class="dropdown-header">
+					<small class="d-block text-truncate">
+						<i class="bi {{ m.ico }}"></i>
+						{{ m.name }}
+					</small>
+				</h6>
+			</li>
+
+			@for (s of m.options; track $index) {
+				<li>
+					<button
+						type="button"
+						class="dropdown-item cursor-pointer"
+						[class.active]="viewModel.storage.screen == s.id"
+						(click)="onNavigate(s.path)"
+					>
+						<span class="d-block text-truncate">
+							<i class="bi {{ s.ico }}"></i>
+							{{ s.name }}
+						</span>
+					</button>
+				</li>
+			}
+		}
+	</ul>
+</div>

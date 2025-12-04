@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="04 views">
+  <Items>
+    <LogicalFolder Name="Conexiones" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="131.10.1.58:adminsisejucp">
+          <Created>2025-11-24T13:50:44.3456317-06:00</Created>
+          <Type>SQL</Type>
+          <Server>131.10.1.58</Server>
+          <UserName>adminsisejucp</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>SISEJUCP</InitialDB>
+          <LoginTimeout>30</LoginTimeout>
+          <TrustServerCertificate>True</TrustServerCertificate>
+          <EncryptionOption>True</EncryptionOption>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Consultas" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="sisejucp_cnt_vw_expediente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>sisejucp_cnt_vw_expediente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="sisejucp_cnt_vw_identificacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>sisejucp_cnt_vw_identificacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="sisejucp_gbl_vw_menu.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>sisejucp_gbl_vw_menu.sql</FullPath>
+        </FileNode>
+        <FileNode Name="sisejucp_gbl_vw_permisos.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>sisejucp_gbl_vw_permisos.sql</FullPath>
+        </FileNode>
+        <FileNode Name="sisejucp_gbl_vw_sesion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>sisejucp_gbl_vw_sesion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="sisejucp_gbl_vw_usuario.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>sisejucp_gbl_vw_usuario.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Varios" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

@@ -1,0 +1,372 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="01 tables">
+  <Items>
+    <LogicalFolder Name="Conexiones" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="131.10.1.58:adminsisejucp">
+          <Created>2025-11-24T13:50:17.6536234-06:00</Created>
+          <Type>SQL</Type>
+          <Server>131.10.1.58</Server>
+          <UserName>adminsisejucp</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>SISEJUCP</InitialDB>
+          <LoginTimeout>30</LoginTimeout>
+          <TrustServerCertificate>True</TrustServerCertificate>
+          <EncryptionOption>True</EncryptionOption>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Consultas" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="101 sisejucp_gbl_cat_estatus.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>101 sisejucp_gbl_cat_estatus.sql</FullPath>
+        </FileNode>
+        <FileNode Name="102 sisejucp_cnt_cat_clasificacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>102 sisejucp_cnt_cat_clasificacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="103 sisejucp_cnt_cat_materia.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>103 sisejucp_cnt_cat_materia.sql</FullPath>
+        </FileNode>
+        <FileNode Name="104 sisejucp_cnt_cat_estatus_expediente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>104 sisejucp_cnt_cat_estatus_expediente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="105 sisejucp_cnt_cat_autoridad_judicial.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>105 sisejucp_cnt_cat_autoridad_judicial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="106 sisejucp_cnt_cat_tipo_juicio.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>106 sisejucp_cnt_cat_tipo_juicio.sql</FullPath>
+        </FileNode>
+        <FileNode Name="107 sisejucp_cnt_cat_tipo_administracion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>107 sisejucp_cnt_cat_tipo_administracion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="108 sisejucp_cnt_cat_tipo_intervencion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>108 sisejucp_cnt_cat_tipo_intervencion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="109 sisejucp_cnt_cat_tipo_contrato.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>109 sisejucp_cnt_cat_tipo_contrato.sql</FullPath>
+        </FileNode>
+        <FileNode Name="110 sisejucp_cnt_cat_tipo_seguimiento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>110 sisejucp_cnt_cat_tipo_seguimiento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="111 sisejucp_cnt_cat_area_requirente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>111 sisejucp_cnt_cat_area_requirente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="112 sisejucp_cnt_cat_riesgo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>112 sisejucp_cnt_cat_riesgo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="113 sisejucp_cnt_cat_resolucion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>113 sisejucp_cnt_cat_resolucion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="114 sisejucp_cnt_cat_tipo_persona_fiscal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>114 sisejucp_cnt_cat_tipo_persona_fiscal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="115 sisejucp_cnt_cat_sentido.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>115 sisejucp_cnt_cat_sentido.sql</FullPath>
+        </FileNode>
+        <FileNode Name="116 sisejucp_gbl_cat_unidad_administrativa.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>116 sisejucp_gbl_cat_unidad_administrativa.sql</FullPath>
+        </FileNode>
+        <FileNode Name="117 sisejucp_crp_cat_medio_solicitud.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>117 sisejucp_crp_cat_medio_solicitud.sql</FullPath>
+        </FileNode>
+        <FileNode Name="118 sisejucp_crp_cat_garantia.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>118 sisejucp_crp_cat_garantia.sql</FullPath>
+        </FileNode>
+        <FileNode Name="119 sisejucp_crp_cat_estatus_instrumento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>119 sisejucp_crp_cat_estatus_instrumento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="120 sisejucp_crp_cat_tipo_instrumento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>120 sisejucp_crp_cat_tipo_instrumento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="121 sisejucp_cnt_cat_tipo_persona.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>121 sisejucp_cnt_cat_tipo_persona.sql</FullPath>
+        </FileNode>
+        <FileNode Name="201 sisejucp_gbl_adm_modulo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>201 sisejucp_gbl_adm_modulo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="202 sisejucp_gbl_adm_pantalla.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>202 sisejucp_gbl_adm_pantalla.sql</FullPath>
+        </FileNode>
+        <FileNode Name="203 sisejucp_gbl_adm_funcion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>203 sisejucp_gbl_adm_funcion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="204 sisejucp_gbl_adm_perfil.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>204 sisejucp_gbl_adm_perfil.sql</FullPath>
+        </FileNode>
+        <FileNode Name="205 sisejucp_gbl_adm_persona.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>205 sisejucp_gbl_adm_persona.sql</FullPath>
+        </FileNode>
+        <FileNode Name="206 sisejucp_gbl_adm_usuario.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>206 sisejucp_gbl_adm_usuario.sql</FullPath>
+        </FileNode>
+        <FileNode Name="207 sisejucp_gbl_adm_log.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>207 sisejucp_gbl_adm_log.sql</FullPath>
+        </FileNode>
+        <FileNode Name="208 sisejucp_cnt_adm_expediente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>208 sisejucp_cnt_adm_expediente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="209 sisejucp_cnt_adm_domicilio.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>209 sisejucp_cnt_adm_domicilio.sql</FullPath>
+        </FileNode>
+        <FileNode Name="210 sisejucp_cnt_adm_persona_fiscal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>210 sisejucp_cnt_adm_persona_fiscal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="211 sisejucp_cnt_adm_apoderado_legal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>211 sisejucp_cnt_adm_apoderado_legal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="213 sisejucp_cnt_adm_area_asa.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>213 sisejucp_cnt_adm_area_asa.sql</FullPath>
+        </FileNode>
+        <FileNode Name="214 sisejucp_crp_adm_solicitud.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>214 sisejucp_crp_adm_solicitud.sql</FullPath>
+        </FileNode>
+        <FileNode Name="215 sisejucp_crp_adm_informacion_general.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>215 sisejucp_crp_adm_informacion_general.sql</FullPath>
+        </FileNode>
+        <FileNode Name="216 sisejucp_crp_adm_domicilio.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>216 sisejucp_crp_adm_domicilio.sql</FullPath>
+        </FileNode>
+        <FileNode Name="217 sisejucp_crp_adm_persona_fisica.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>217 sisejucp_crp_adm_persona_fisica.sql</FullPath>
+        </FileNode>
+        <FileNode Name="218 sisejucp_crp_adm_enlace.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>218 sisejucp_crp_adm_enlace.sql</FullPath>
+        </FileNode>
+        <FileNode Name="219 sisejucp_crp_adm_representante_legal.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>219 sisejucp_crp_adm_representante_legal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="220 sisejucp_crp_adm_persona_moral.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>220 sisejucp_crp_adm_persona_moral.sql</FullPath>
+        </FileNode>
+        <FileNode Name="221 sisejucp_crp_adm_representante_asa.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>221 sisejucp_crp_adm_representante_asa.sql</FullPath>
+        </FileNode>
+        <FileNode Name="222 sisejucp_crp_adm_informacion.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>222 sisejucp_crp_adm_informacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="223 sisejucp_crp_adm_documentacion.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>223 sisejucp_crp_adm_documentacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="301 sisejucp_gbl_ope_acceso.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>301 sisejucp_gbl_ope_acceso.sql</FullPath>
+        </FileNode>
+        <FileNode Name="302 sisejucp_cnt_ope_identificacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>302 sisejucp_cnt_ope_identificacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="303 sisejucp_cnt_ope_seguimiento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>303 sisejucp_cnt_ope_seguimiento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="304 sisejucp_cnt_ope_juicio.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>304 sisejucp_cnt_ope_juicio.sql</FullPath>
+        </FileNode>
+        <FileNode Name="305 sisejucp_cnt_ope_resolucion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>305 sisejucp_cnt_ope_resolucion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="306 sisejucp_cnt_ope_impugnacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>306 sisejucp_cnt_ope_impugnacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="401 sisejucp_gbl_rel_pantalla_funcion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>401 sisejucp_gbl_rel_pantalla_funcion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="402 sisejucp_cnt_rel_identificacion_abogado.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>402 sisejucp_cnt_rel_identificacion_abogado.sql</FullPath>
+        </FileNode>
+        <FileNode Name="403 sisejucp_cnt_rel_identificacion_area_asa.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>403 sisejucp_cnt_rel_identificacion_area_asa.sql</FullPath>
+        </FileNode>
+        <FileNode Name="404 sisejucp_cnt_rel_expediente_persona_fiscal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>404 sisejucp_cnt_rel_expediente_persona_fiscal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="405 sisejucp_cnt_rel_persona_fiscal_apoderado_legal.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>405 sisejucp_cnt_rel_persona_fiscal_apoderado_legal.sql</FullPath>
+        </FileNode>
+        <FileNode Name="406 sisejucp_cnt_rel_expediente_seguimiento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>406 sisejucp_cnt_rel_expediente_seguimiento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="407 sisejucp_cnt_rel_expediente_impugnacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>407 sisejucp_cnt_rel_expediente_impugnacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="409 sisejucp_crp_rel_parte_procesal.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>409 sisejucp_crp_rel_parte_procesal.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Varios" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

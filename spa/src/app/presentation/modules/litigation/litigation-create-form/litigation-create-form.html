@@ -1,0 +1,96 @@
+@defer {
+	<app-breadcrumb [route]="path" [isCreation]="viewModel.isCreation" />
+
+	<section id="user-form" class="user-select-none">
+		<form #form="ngForm" (ngSubmit)="onSave()">
+			<div class="row g-3 mb-3">
+				<div class="col-3">
+					<label class="col-form-label" for="alias">
+						{{ configuration.language.label.casefile }}
+					</label>
+					<input
+						#alias="ngModel"
+						[(ngModel)]="record.alias"
+						type="text"
+						name="alias"
+						id="alias"
+						class="form-control"
+					/>
+				</div>
+				<div class="col-3">
+					<label class="col-form-label" for="clasificationId" required>
+						{{ configuration.language.label.clasification }}
+					</label>
+					<app-combo-box
+						[id]="'clasificationId'"
+						[(index)]="record.clasificationId"
+						[required]="true"
+						[options]="viewModel.clasifications"
+						[errorMessage]="configuration.language.feedback.required.clasificationId"
+					/>
+					<input
+						#clasificationId="ngModel"
+						[(ngModel)]="record.clasificationId"
+						name="clasificationId"
+						type="number"
+						required
+						hidden
+					/>
+				</div>
+
+				<div class="col-3">
+					<label class="col-form-label" for="subjectId" required>
+						{{ configuration.language.label.subject }}
+					</label>
+					<app-combo-box
+						[id]="'subjectId'"
+						[(index)]="record.subjectId"
+						[required]="true"
+						[options]="viewModel.subjects"
+						[errorMessage]="configuration.language.feedback.required.subjectId"
+						(indexChange)="onDeleteAdministrationId()"
+					/>
+					<input
+						#subjectId="ngModel"
+						[(ngModel)]="record.subjectId"
+						name="subjectId"
+						type="number"
+						required
+						hidden
+					/>
+				</div>
+
+				@if (record.subjectId === 4) {
+					<div class="col-3">
+						<label class="col-form-label" for="administrationId" required>
+							{{ configuration.language.label.administration }}
+						</label>
+						<app-combo-box
+							[id]="'administrationId'"
+							[(index)]="record.administrationId"
+							[required]="true"
+							[options]="viewModel.administrations"
+							[errorMessage]="configuration.language.feedback.required.administrationId"
+						/>
+						<input
+							#administrationId="ngModel"
+							[(ngModel)]="record.administrationId"
+							name="administrationId"
+							type="number"
+							required
+							hidden
+						/>
+					</div>
+				}
+			</div>
+
+			<app-button-confirm
+				[isCreation]="viewModel.isCreation"
+				[isDisabled]="!form.valid"
+				(canceling)="onNavigate(0)"
+			/>
+		</form>
+	</section>
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="2" />
+}

@@ -1,0 +1,128 @@
+@defer {
+	<app-breadcrumb [route]="path" [isCreation]="viewModel.isCreation" />
+
+	<section id="user-form" class="user-select-none">
+		<form #form="ngForm" (ngSubmit)="onSave()">
+			<div class="row g-3 mb-3">
+				<div class="col-5">
+					<label class="col-form-label" for="employee" required>
+						{{ configuration.language.label.employee }}
+					</label>
+					<input
+						#employee="ngModel"
+						[(ngModel)]="record.employee"
+						type="number"
+						name="employee"
+						id="employee"
+						class="form-control"
+						required
+						(change)="onChangeEmployee()"
+						[disabled]="!viewModel.isCreation"
+					/>
+				</div>
+
+				@if (viewModel.isCreation) {
+					<div class="col-12">
+						<button
+							type="button"
+							class="btn btn-info"
+							[disabled]="!employee.valid"
+							(click)="onValidateEmployee()"
+						>
+							{{ configuration.language.button.validate }}
+						</button>
+					</div>
+				}
+			</div>
+
+			<div
+				class="w-100"
+				[class.d-block]="viewModel.isUserValid"
+				[class.d-none]="!viewModel.isUserValid"
+			>
+				<div class="row g-3 mb-3">
+					<div class="col-8">
+						<label class="col-form-label" for="fullname" required>
+							{{ configuration.language.label.fullname }}
+						</label>
+						<input
+							#fullname="ngModel"
+							[(ngModel)]="record.fullname"
+							type="text"
+							name="fullname"
+							id="fullname"
+							class="form-control"
+							readonly
+							disabled
+						/>
+					</div>
+					<div class="col-4">
+						<label class="col-form-label" for="username">
+							{{ configuration.language.label.username }}
+						</label>
+						<input
+							#username="ngModel"
+							[(ngModel)]="record.username"
+							type="text"
+							name="username"
+							id="username"
+							class="form-control"
+							readonly
+							disabled
+						/>
+					</div>
+					<div class="col-6">
+						<label class="col-form-label" for="dependencyId" required>
+							{{ configuration.language.label.dependency }}
+						</label>
+						<app-combo-box
+							[id]="'dependencyId'"
+							[(index)]="record.dependencyId"
+							[required]="true"
+							[disabled]="!viewModel.isCreation"
+							[options]="viewModel.administrativeUnits"
+							[errorMessage]="configuration.language.feedback.required.dependencyId"
+						/>
+						<input
+							#dependencyId="ngModel"
+							[(ngModel)]="record.dependencyId"
+							type="number"
+							name="dependencyId"
+							required
+							hidden
+						/>
+					</div>
+
+					<div class="col-6">
+						<label class="col-form-label" for="profileId" required>
+							{{ configuration.language.label.profile }}
+						</label>
+						<app-combo-box
+							[id]="'profileId'"
+							[(index)]="record.profileId"
+							[required]="true"
+							[options]="viewModel.profiles"
+							[errorMessage]="configuration.language.feedback.required.profileId"
+						/>
+						<input
+							#profileId="ngModel"
+							[(ngModel)]="record.profileId"
+							name="profileId"
+							type="number"
+							required
+							hidden
+						/>
+					</div>
+				</div>
+			</div>
+
+			<app-button-confirm
+				[isCreation]="viewModel.isCreation"
+				[isDisabled]="!form.valid"
+				(canceling)="onNavigate()"
+			/>
+		</form>
+	</section>
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="2" />
+}

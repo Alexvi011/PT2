@@ -1,0 +1,9 @@
+@for (alert of alert.alerts; track $index) {
+	<div class="user-select-none rounded p-0 mb-3 road-alert {{ backgroundStyle(alert) }}">
+		<div class="d-flex justify-content-start align-items-center p-3">
+			<i class="{{ iconStyle(alert) }}"></i>
+			<span class="text-break text-wrap">{{ alert.message }}</span>
+		</div>
+		<div class="alert-progress {{ progressStyle(alert) }}"></div>
+	</div>
+}

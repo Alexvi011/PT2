@@ -1,0 +1,46 @@
+#single-page-application {
+	min-height: calc(100% - 136px);
+	height: calc(100% - 136px);
+	max-height: calc(100% - 136px);
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+.alert-layout {
+	position: fixed;
+	display: block;
+	min-width: 25rem;
+	max-width: 30rem;
+	left: calc(50% - 200px);
+	top: 0;
+	z-index: 2000;
+}
+
+.spinner-layout {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	margin: auto;
+	z-index: 9999;
+	width: 100vw;
+	height: 100vh;
+	background-color: #00000066;
+	overflow: hidden;
+}
+
+.spinner-animate {
+	animation: showSpinner 0.35s ease-in-out;
+	animation-delay: 100ms;
+}
+
+@keyframes showSpinner {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}

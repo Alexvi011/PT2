@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="03 functions">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="131.10.1.58:adminsisejucp">
+          <Created>2025-11-24T13:50:33.5635813-06:00</Created>
+          <Type>SQL</Type>
+          <Server>131.10.1.58</Server>
+          <UserName>adminsisejucp</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>SISEJUCP</InitialDB>
+          <LoginTimeout>30</LoginTimeout>
+          <TrustServerCertificate>True</TrustServerCertificate>
+          <EncryptionOption>True</EncryptionOption>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="fuc_get_nombre_de_medio_de_solicitud.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>fuc_get_nombre_de_medio_de_solicitud.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_clasificacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_clasificacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_estatus.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_estatus.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_estatus_expediente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_estatus_expediente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_materia.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_materia.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_pantalla.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_pantalla.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_perfil.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_perfil.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_persona.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_persona.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_tipo_de_administracion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_tipo_de_administracion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_tipo_de_instrumento.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>func_get_nombre_de_tipo_de_instrumento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="func_get_nombre_de_unidad_administrativa.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>func_get_nombre_de_unidad_administrativa.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

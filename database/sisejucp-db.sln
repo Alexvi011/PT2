@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Version 21
+VisualStudioVersion = 17.14.36603.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "01 tables", "01 tables\01 tables.ssmssqlproj", "{02414390-59B2-FF70-0CDB-CE507DFF6CD2}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "02 seed", "02 seed\02 seed.ssmssqlproj", "{A80E9297-E16A-72FC-9D71-5BD82B12F325}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "03 functions", "03 functions\03 functions.ssmssqlproj", "{892B0BCF-2A9E-F639-24E7-5CB91FE4EEA8}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "04 views", "04 views\04 views.ssmssqlproj", "{B333E012-D416-C066-2724-B2857969800C}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "05 procedures", "05 procedures\05 procedures.ssmssqlproj", "{E872C7EC-5C0D-ACA5-502E-FC71476C0AAC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementos de la solución", "Elementos de la solución", "{D107F4C8-89CC-BEA8-D3D7-CA6B7733353D}"
+	ProjectSection(SolutionItems) = preProject
+		dashboard.sql = dashboard.sql
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02414390-59B2-FF70-0CDB-CE507DFF6CD2}.Default|Default.ActiveCfg = Default
+		{A80E9297-E16A-72FC-9D71-5BD82B12F325}.Default|Default.ActiveCfg = Default
+		{892B0BCF-2A9E-F639-24E7-5CB91FE4EEA8}.Default|Default.ActiveCfg = Default
+		{B333E012-D416-C066-2724-B2857969800C}.Default|Default.ActiveCfg = Default
+		{E872C7EC-5C0D-ACA5-502E-FC71476C0AAC}.Default|Default.ActiveCfg = Default
+		{C0B1CD86-C0AA-4E41-AFA4-FDBC7FFDD68A}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B98203D8-C718-4C18-ADB2-D5F8E95BA0E0}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,214 @@
+@defer {
+	@if (viewModel.hasPermission) {
+		<div class="row g-3">
+			@if (viewModel.litigations.length > 0) {
+				<div class="col-12">
+					<p class="text-body-tertiary fw-bold">
+						{{ configuration.language.title.totalLawsuits }}
+					</p>
+
+					<div class="table-responsive">
+						<table class="table table-bordered">
+							<thead class="table-light">
+								<tr>
+									<th colspan="7" scope="col" class="text-center">
+										{{ configuration.language.title.activeLawsuits }}
+										{{ datetime | date: configuration.settings.datetime.dateFormat }}
+									</th>
+								</tr>
+								<tr>
+									<th scope="col" class="align-middle text-center" rowspan="2">
+										{{ configuration.language.column.subject }}
+									</th>
+									<th scope="col" class="align-middle text-center" colspan="2">
+										{{ configuration.language.column.total }}
+									</th>
+									<th scope="col" class="align-middle text-center" colspan="2">
+										{{ configuration.language.column.contingentLiability }}
+									</th>
+									<th scope="col" class="align-middle text-center" colspan="2">
+										{{ configuration.language.column.accountsReceivable }}
+									</th>
+								</tr>
+								<tr>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.quantity }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.amount }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.quantity }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.amount }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.quantity }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.amount }}
+									</th>
+								</tr>
+							</thead>
+							<tbody class="table-group-divider">
+								@for (litigation of viewModel.litigations; track $index) {
+									<tr [class.table-active]="viewModel.isLastLitigationTotalItem($index)">
+										<td>
+											{{ litigation.subject }}
+										</td>
+										<td class="text-center">
+											{{ litigation.subtotalQuantity }}
+										</td>
+										<td class="text-end">
+											{{ litigation.subtotalAmount | currency }}
+										</td>
+										<td class="text-center">
+											{{ litigation.contingentQuantity }}
+										</td>
+										<td class="text-end">
+											{{ litigation.contingentAmount | currency }}
+										</td>
+										<td class="text-center">
+											{{ litigation.accountsQuantity }}
+										</td>
+										<td class="text-end">
+											{{ litigation.accountsAmount | currency }}
+										</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			}
+
+			@if (viewModel.risks.length > 0) {
+				<div class="col-7">
+					<p class="text-body-tertiary fw-bold">
+						{{ configuration.language.title.contingentLiability }}
+					</p>
+
+					<div class="table-responsive">
+						<table class="table table-bordered">
+							<thead class="table-light">
+								<tr>
+									<th colspan="6" scope="col" class="text-center">
+										{{ configuration.language.title.activeLawsuits }}
+										{{ datetime | date: configuration.settings.datetime.dateFormat }}
+									</th>
+								</tr>
+								<tr>
+									<th scope="col" class="align-middle text-center" rowspan="2">
+										{{ configuration.language.column.subject }}
+									</th>
+									<th scope="col" class="align-middle text-center" colspan="2">
+										{{ configuration.language.column.total }}
+									</th>
+									<th scope="col" class="align-middle text-center" colspan="3">
+										{{ configuration.language.column.highRisk }}
+									</th>
+								</tr>
+								<tr>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.quantity }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.amount }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.quantity }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.amount }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.percentage }}
+									</th>
+								</tr>
+							</thead>
+							<tbody class="table-group-divider">
+								@for (risk of viewModel.risks; track $index) {
+									<tr [class.table-active]="viewModel.isLastLitigationRiskItem($index)">
+										<td>
+											{{ risk.subject }}
+										</td>
+										<td class="text-center">
+											{{ risk.subtotalQuantity }}
+										</td>
+										<td class="text-end">
+											{{ risk.subtotalAmount | currency }}
+										</td>
+										<td class="text-center">
+											{{ risk.highRiskQuantity }}
+										</td>
+										<td class="text-end">
+											{{ risk.highRiskAmount | currency }}
+										</td>
+										<td class="text-center">
+											{{ risk.highRiskPercentage | percent: "1.2" }}
+										</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			}
+
+            @if (viewModel.accounts.length > 0) {
+				<div class="col-5">
+					<p class="text-body-tertiary fw-bold">
+						{{ configuration.language.title.accountsReceivable }}
+					</p>
+
+					<div class="table-responsive">
+						<table class="table table-bordered">
+							<thead class="table-light">
+								<tr>
+									<th colspan="3" scope="col" class="text-center">
+										{{ configuration.language.title.activeLawsuits }}
+										{{ datetime | date: configuration.settings.datetime.dateFormat }}
+									</th>
+								</tr>
+								<tr>
+									<th scope="col" class="align-middle text-center" rowspan="2">
+										{{ configuration.language.column.subject }}
+									</th>
+									<th scope="col" class="align-middle text-center" colspan="2">
+										{{ configuration.language.column.total }}
+									</th>
+								</tr>
+								<tr>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.quantity }}
+									</th>
+									<th scope="col" class="align-middle">
+										{{ configuration.language.column.amount }}
+									</th>
+								</tr>
+							</thead>
+							<tbody class="table-group-divider">
+								@for (account of viewModel.accounts; track $index) {
+									<tr [class.table-active]="viewModel.isLastLitigationAccountItem($index)">
+										<td>
+											{{ account.subject }}
+										</td>
+										<td class="text-center">
+											{{ account.subtotalQuantity }}
+										</td>
+										<td class="text-end">
+											{{ account.subtotalAmount | currency }}
+										</td>
+									</tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			}
+		</div>
+	}
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="4" />
+}

@@ -1,0 +1,194 @@
+@defer {
+    <section id="instrument-form" class="user-select-none">
+		<p class="text-body-tertiary fw-bold">
+			{{ configuration.language.title.applicant }}
+		</p> 
+
+		<div class="row g-3 mb-3">
+			<div class="col-4">
+				<app-date-box
+					[required]="true"
+					[startDate]="record.date"
+					[byPeriod]="false" 
+				/>
+				<input
+					#date="ngModel"
+					[(ngModel)]="record.date"
+					name="date"
+					type="date"
+				/>
+			</div>
+		</div>
+
+		<div class="row g-3 mb-3">
+			<div class="col-4">
+				<label class="col-form-label" for="name" required>
+					{{ configuration.language.label.name }}
+				</label>
+				<input
+					type="text"
+					class="form-control"
+					[required]="true"
+
+					[id]="name"               
+					name="name"
+					#name="ngModel"
+					[(ngModel)]="record.name"
+				/>
+			</div>
+			<div class="col-4">
+				<label class="col-form-label" for="paternalSurname" required>
+					{{ configuration.language.label.paternal }}
+				</label>
+				<input
+					type="text"
+					class="form-control"
+					[required]="true"
+
+					[id]="paternalSurname"               
+					name="paternalSurname"
+					#paternalSurname="ngModel"
+					[(ngModel)]="record.paternalSurname"                       
+				/>
+			</div>
+			<div class="col-4">
+				<label class="col-form-label" for="maternalSurname" required>
+					{{ configuration.language.label.maternal }}
+				</label>
+				<input
+					type="text"
+					class="form-control"
+					[required]="true"
+
+					[id]="maternalSurname"               
+					name="maternalSurname"
+					#maternalSurname="ngModel"
+					[(ngModel)]="record.maternalSurname"                           
+				/>
+			</div>
+		</div>
+		
+		<div class="row g-3 mb-3">
+			<div class="col-4">
+				<label class="col-form-label" for="communicationTypeId" required>
+					{{ configuration.language.label.communicationType }}
+				</label>
+				<app-combo-box
+					[id]="'communicationTypeId'"
+					[(index)]="record.communicationTypeId"
+					[required]="true"
+					[options]="viewModel.communicationType"
+					[errorMessage]="configuration.language.feedback.required.communicationTypeId"
+				/>
+				<input
+					#communicationTypeId="ngModel"
+					[(ngModel)]="record.communicationTypeId"
+					name="communicationTypeId"
+					type="number"
+					required
+					hidden
+				/>
+			</div>                     
+			<div class="col-4">
+				<label class="col-form-label" for="moralityPerson" required>
+					{{ configuration.language.label.moralityPerson }}
+				</label>
+				<div class="form-check m-0">
+					<input
+						#moralityPerson="ngModel"
+						[(ngModel)]="record.moralityPerson"
+						type="checkbox"
+						name="moralityPerson"
+						id="moralityPerson"
+						class="form-check-input"
+					/>
+				</div>
+			</div>
+
+			@if (record.moralityPerson) {
+			<div class="col-4">
+				<label class="col-form-label" for="socialReason" required>
+					{{ configuration.language.label.socialReason }}
+				</label>
+				<input
+					type="text"
+					class="form-control"
+					[required]="true"
+
+					[id]="socialReason"               
+					name="socialReason"
+					#socialReason="ngModel"
+					[(ngModel)]="record.socialReason" 
+				/>
+			</div>
+			}           
+		</div>		
+
+		@if (record && tabs.length > 0) {
+			<hr />
+		
+			<ul
+				ngbNav
+				#nav="ngbNav"
+				class="nav-underline nav-fill"
+				[destroyOnHide]="true"
+				[(activeId)]="tabActiveId"
+			>
+
+				@for (tab of tabs; track $index) {
+					@if (tab.key == 1) {
+						<li [ngbNavItem]="1" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-general-information-tab [instrument]="record"/>
+							</ng-template>
+						</li>
+					}
+					@if (tab.key == 2) {
+						<li [ngbNavItem]="2" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<!-- <app-identification-tab [litigation]="record" /> -->
+							</ng-template>
+						</li>
+					}
+					@if (tab.key == 3) {
+						<li [ngbNavItem]="3" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<!-- <app-identification-tab [litigation]="record" /> -->
+							</ng-template>
+						</li>
+					}
+					@if (tab.key == 4) {
+						<li [ngbNavItem]="4" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<!-- <app-identification-tab [litigation]="record" /> -->
+							</ng-template>						
+						</li>
+					}
+					@if (tab.key == 5) {
+						<li [ngbNavItem]="5" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<!-- <app-identification-tab [litigation]="record" /> -->
+							</ng-template>						
+						</li>
+					}												
+				}
+				
+			</ul>
+
+			<div class="card border-top-0 rounded-top-0">
+				<div class="card-body">
+					<div [ngbNavOutlet]="nav"></div>
+				</div>
+			</div>
+		}
+	</section>
+} @placeholder (minimum 1s) {
+	<app-skeleton [type]="2" />
+} @error {
+	<app-not-loaded />
+}

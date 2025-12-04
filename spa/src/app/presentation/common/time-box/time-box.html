@@ -1,0 +1,39 @@
+@if (!byPeriod) {
+	<ngb-timepicker
+		#startTime="ngModel"
+		[(ngModel)]="register.startTime"
+		name="startTime"
+		id="single-startTime"
+		[meridian]="false"
+		[seconds]="showSeconds"
+		[spinners]="false"
+		[disabled]="disabled"
+		(ngModelChange)="onTimeChange()"
+	></ngb-timepicker>
+} @else {
+	<div class="d-flex justify-content-start align-items-center">
+		<ngb-timepicker
+			#startTime="ngModel"
+			[(ngModel)]="register.startTime"
+			name="startTime"
+			id="double-startTime"
+			[meridian]="false"
+			[seconds]="showSeconds"
+			[spinners]="false"
+			[disabled]="disabled"
+			(ngModelChange)="onTimeChange()"
+		></ngb-timepicker>
+		<span class="mx-2">{{ configuration.language.title.to }}</span>
+		<ngb-timepicker
+			#endTime="ngModel"
+			[(ngModel)]="register.endTime"
+			name="endTime"
+			id="double-endTime"
+			[meridian]="false"
+			[seconds]="showSeconds"
+			[spinners]="false"
+			[disabled]="disabled"
+			(ngModelChange)="onTimeChange()"
+		></ngb-timepicker>
+	</div>
+}

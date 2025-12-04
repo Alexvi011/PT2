@@ -1,0 +1,355 @@
+@defer {
+	@if (litigation) {
+		<section id="identification-tab-form" class="user-select-none">
+			<form #form="ngForm" (ngSubmit)="onSave()">
+				@if (viewModel.isEmployeeEnabled) {
+					<div class="row g-3 mb-3">
+						<div class="col-3">
+							<label class="col-form-label" for="personTypeId">
+								{{ configuration.language.label.personType }}
+							</label>
+							<app-combo-box
+								[id]="'personTypeId'"
+								[(index)]="record.personTypeId"
+								[required]="false"
+								[options]="viewModel.personTypes"
+							/>
+							<input
+								#personTypeId="ngModel"
+								[(ngModel)]="record.personTypeId"
+								name="personTypeId"
+								type="number"
+								hidden
+							/>
+						</div>
+
+						<div class="col-3">
+							<label class="col-form-label" for="name">
+								{{ configuration.language.label.name }}
+							</label>
+							<input
+								#name="ngModel"
+								[(ngModel)]="record.name"
+								type="text"
+								name="name"
+								id="name"
+								class="form-control"
+							/>
+						</div>
+						<div class="col-3">
+							<label class="col-form-label" for="paternal">
+								{{ configuration.language.label.paternal }}
+							</label>
+							<input
+								#paternal="ngModel"
+								[(ngModel)]="record.paternal"
+								type="text"
+								name="paternal"
+								id="paternal"
+								class="form-control"
+							/>
+						</div>
+						<div class="col-3">
+							<label class="col-form-label" for="maternal">
+								{{ configuration.language.label.maternal }}
+							</label>
+							<input
+								#maternal="ngModel"
+								[(ngModel)]="record.maternal"
+								type="text"
+								name="maternal"
+								id="maternal"
+								class="form-control"
+							/>
+						</div>
+					</div>
+				}
+
+				<div class="row g-3 mb-3">
+					@if (viewModel.isRequestingAreaIdEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="requestingAreaId">
+								{{ configuration.language.label.requestingArea }}
+							</label>
+							<app-combo-box
+								[id]="'requestingAreaId'"
+								[(index)]="record.requestingAreaId"
+								[required]="false"
+								[options]="viewModel.requestingAreas"
+							/>
+							<input
+								#requestingAreaId="ngModel"
+								[(ngModel)]="record.requestingAreaId"
+								name="requestingAreaId"
+								type="number"
+								hidden
+							/>
+						</div>
+					}
+
+					@if (viewModel.isNumberEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="number">
+								{{ configuration.language.label.number }}
+							</label>
+							<input
+								#number="ngModel"
+								[(ngModel)]="record.number"
+								type="text"
+								name="number"
+								id="number"
+								class="form-control"
+							/>
+						</div>
+					}
+
+					<div class="col-4">
+						<label class="col-form-label" for="amount">
+							{{ viewModel.amountLabel }}
+						</label>
+						<input
+							#amount="ngModel"
+							[(ngModel)]="record.amount"
+							type="number"
+							name="amount"
+							id="amount"
+							class="form-control"
+							[min]="0"
+						/>
+					</div>
+
+					@if (viewModel.isMaxAmountEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="maxAmount">
+								{{ configuration.language.label.maxAmount }}
+							</label>
+							<input
+								#maxAmount="ngModel"
+								[(ngModel)]="record.maxAmount"
+								type="number"
+								name="maxAmount"
+								id="maxAmount"
+								class="form-control"
+								[min]="0"
+							/>
+						</div>
+					}
+
+					@if (viewModel.isRiskIdEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="riskId">
+								{{ configuration.language.label.risk }}
+							</label>
+							<app-combo-box
+								[id]="'riskId'"
+								[(index)]="record.riskId"
+								[required]="false"
+								[options]="viewModel.risks"
+							/>
+							<input
+								#riskId="ngModel"
+								[(ngModel)]="record.riskId"
+								name="riskId"
+								type="number"
+								hidden
+							/>
+						</div>
+					}
+
+					@if (viewModel.isValidEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="valid">
+								{{ configuration.language.label.valid }}
+							</label>
+							<app-date-box
+								[id]="'valid'"
+								[startDate]="record.validFrom"
+								[(endDate)]="record.validTo"
+								[byPeriod]="true"
+							/>
+							<input
+								#validFrom="ngModel"
+								[(ngModel)]="record.validFrom"
+								name="validFrom"
+								type="date"
+								hidden
+							/>
+							<input
+								#validTo="ngModel"
+								[(ngModel)]="record.validTo"
+								name="validTo"
+								type="date"
+								hidden
+							/>
+						</div>
+					}
+
+					@if (viewModel.isPurposeEnabled) {
+						<div class="col-6">
+							<label class="col-form-label" for="purpose">
+								{{ configuration.language.label.purpose }}
+							</label>
+							<textarea
+								#purpose="ngModel"
+								[(ngModel)]="record.purpose"
+								name="purpose"
+								id="purpose"
+								class="form-control blocked"
+								[rows]="5"
+							></textarea>
+						</div>
+					}
+
+					@if (viewModel.isAgreementEnabled) {
+						<div class="col-6">
+							<label class="col-form-label" for="agreement">
+								<span class="visually-hidden"> {{ configuration.language.label.agreement }}</span>
+								<div class="form-check m-0">
+									<input
+										#hasAgreement="ngModel"
+										[(ngModel)]="record.hasAgreement"
+										type="checkbox"
+										name="hasAgreement"
+										id="hasAgreement"
+										class="form-check-input"
+									/>
+									<label for="hasAgreement" class="form-check-label">
+										{{ configuration.language.label.hasAgreement }}
+									</label>
+								</div>
+							</label>
+							<textarea
+								#agreement="ngModel"
+								[(ngModel)]="record.agreement"
+								name="agreement"
+								id="agreement"
+								class="form-control blocked"
+								[class.visually-hidden]="!hasAgreement.value"
+								[rows]="5"
+							></textarea>
+						</div>
+					}
+
+					@if (viewModel.isAuthorityEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="authority">
+								{{ configuration.language.label.authority }}
+							</label>
+							<input
+								#authority="ngModel"
+								[(ngModel)]="record.authority"
+								type="text"
+								name="authority"
+								id="authority"
+								class="form-control"
+							/>
+						</div>
+					}
+
+					@if (viewModel.isDescriptionEnabled) {
+						<div class="col-6">
+							<label class="col-form-label" for="description">
+								{{ viewModel.descriptionLabel }}
+							</label>
+							<textarea
+								#description="ngModel"
+								[(ngModel)]="record.description"
+								name="description"
+								id="description"
+								class="form-control blocked"
+								[rows]="5"
+							></textarea>
+						</div>
+					}
+
+					@if (viewModel.isContractTypeIdEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="contractTypeId">
+								{{ configuration.language.label.contractType }}
+							</label>
+							<app-combo-box
+								[id]="'contractTypeId'"
+								[(index)]="record.contractTypeId"
+								[required]="false"
+								[options]="viewModel.contractTypes"
+							/>
+							<input
+								#contractTypeId="ngModel"
+								[(ngModel)]="record.contractTypeId"
+								name="contractTypeId"
+								type="number"
+								required
+								hidden
+							/>
+						</div>
+					}
+
+					@if (viewModel.isInterventionTypeIdEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="interventionTypeId">
+								{{ configuration.language.label.interventionType }}
+							</label>
+							<app-combo-box
+								[id]="'interventionTypeId'"
+								[(index)]="record.interventionTypeId"
+								[required]="false"
+								[options]="viewModel.interventionTypes"
+							/>
+							<input
+								#interventionTypeId="ngModel"
+								[(ngModel)]="record.interventionTypeId"
+								name="interventionTypeId"
+								type="number"
+								hidden
+							/>
+						</div>
+					}
+
+					@if (viewModel.isTaxEntityIdEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="taxEntityId">
+								{{ viewModel.taxEntityLabel }}
+							</label>
+							<app-combo-box
+								[id]="'taxEntityId'"
+								[(index)]="record.taxEntityId"
+								[required]="false"
+								[options]="viewModel.taxEntities"
+							/>
+							<input
+								#taxEntityId="ngModel"
+								[(ngModel)]="record.taxEntityId"
+								name="taxEntityId"
+								type="number"
+								hidden
+							/>
+						</div>
+					}
+
+					<div class="col-4">
+						<label class="col-form-label" for="responsibleId">
+							{{ configuration.language.label.responsible }}
+						</label>
+						<app-combo-box
+							[id]="'responsibleId'"
+							[(index)]="record.responsibleId"
+							[required]="false"
+							[options]="viewModel.responsibles"
+						/>
+						<input
+							#responsibleId="ngModel"
+							[(ngModel)]="record.responsibleId"
+							name="responsibleId"
+							type="number"
+							hidden
+						/>
+					</div>
+				</div>
+
+				<app-button-confirm [isCreation]="viewModel.isCreation" [isDisabled]="!form.valid" />
+			</form>
+		</section>
+	}
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="3" />
+}

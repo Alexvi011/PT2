@@ -1,0 +1,162 @@
+@if (!byPeriod) {
+	<div class="input-group">
+		<button class="btn btn-secondary" type="button" (click)="datepicker.toggle()">
+			<span class="visually-hidden">
+				{{ configuration.language.button.calendar }}
+			</span>
+			<i class="bi bi-calendar2-week"></i>
+		</button>
+		<input
+			#dpFromDate
+			placeholder="{{ configuration.settings.datetime.dateFormat }}"
+			name="dpFromDate"
+			id="single-startDate"
+			type="text"
+			[value]="formatter.format(fromDate)"
+			(input)="fromDate = validateInput(fromDate, dpFromDate.value)"
+			[required]="required"
+			[disabled]="disabled"
+			class="form-control"
+			[maxLength]="10"
+			readonly
+			#datepicker="ngbDatepicker"
+			ngbDatepicker
+			[autoClose]="true"
+			(dateSelect)="onDateSelection($event)"
+			[displayMonths]="1"
+			[outsideDays]="outsideDays"
+			[showWeekNumbers]="showWeekNumbers"
+			[markDisabled]="disabledWeekendDays"
+			[minDate]="minimumDate"
+			[maxDate]="maximumDate"
+			[startDate]="fromDate!"
+			[dayTemplate]="styleDays"
+			[footerTemplate]="footerTemplate"
+		/>
+		@if (!startDateValid) {
+			<small class="d-block invalid-feedback">
+				{{ configuration.language.feedback.required.startDate }}
+			</small>
+		}
+
+		<ng-template #styleDays let-date let-focused="focused">
+			<span class="custom-day" [class.text-bg-primary]="focused">
+				{{ date.day }}
+			</span>
+		</ng-template>
+	</div>
+
+	<ng-template #footerTemplate>
+		<hr class="my-2" />
+		<div class="d-flex justify-content-end m-2">
+			<button
+				type="button"
+				class="btn btn-primary btn-sm"
+				(click)="onDateSelection(today); datepicker.close()"
+			>
+				{{ configuration.language.button.today }}
+			</button>
+		</div>
+	</ng-template>
+} @else {
+	<div class="d-flex position-relative" data-bs-theme="light">
+		<div class="position-absolute hidden w-100">
+			<label for="datepicker" class="visually-hidden">datepicker</label>
+			<input
+				id="datepicker"
+				name="datepicker"
+				class="form-control-plaintext"
+				ngbDatepicker
+				#datepicker="ngbDatepicker"
+				[autoClose]="'outside'"
+				(dateSelect)="onDateSelection($event)"
+				[displayMonths]="2"
+				[outsideDays]="outsideDays"
+				[showWeekNumbers]="showWeekNumbers"
+				[markDisabled]="disabledWeekendDays"
+				[minDate]="minimumDate"
+				[maxDate]="maximumDate"
+				[startDate]="fromDate!"
+				[dayTemplate]="stylePeriod"
+				[footerTemplate]="footerTemplate"
+			/>
+
+			<ng-template #stylePeriod let-date let-focused="focused">
+				<span
+					class="custom-day"
+					[class.text-bg-primary]="focused"
+					[class.range]="isRange(date)"
+					[class.faded]="isHovered(date) || isInside(date)"
+					(mouseenter)="hoveredDate = date"
+					(mouseleave)="hoveredDate = null"
+				>
+					{{ date.day }}
+				</span>
+			</ng-template>
+		</div>
+
+		<div class="input-group">
+			<button class="btn btn-secondary" type="button" (click)="datepicker.toggle()">
+				<span class="visually-hidden">
+					{{ configuration.language.button.calendar }}
+				</span>
+				<i class="bi bi-calendar2-week"></i>
+			</button>
+
+			<input
+				#dpFromDate
+				placeholder="{{ configuration.settings.datetime.dateFormat }}"
+				name="dpFromDate"
+				id="double-startDate"
+				type="text"
+				[value]="formatter.format(fromDate)"
+				(input)="fromDate = validateInput(fromDate, dpFromDate.value)"
+				[required]="required"
+				[disabled]="disabled"
+				class="form-control user-select-none"
+				[maxLength]="10"
+				readonly
+			/>
+			@if (!startDateValid) {
+				<small class="d-block invalid-feedback">
+					{{ configuration.language.feedback.required.startDate }}
+				</small>
+			}
+
+			<span class="mx-2 my-auto">{{ configuration.language.title.to }}</span>
+
+			<input
+				#dpToDate
+				placeholder="{{ configuration.settings.datetime.dateFormat }}"
+				name="dpToDate"
+				id="double-endDate"
+				type="text"
+				[value]="formatter.format(toDate)"
+				(input)="toDate = validateInput(toDate, dpToDate.value)"
+				[required]="required"
+				[disabled]="disabled"
+				class="form-control user-select-none"
+				[maxLength]="10"
+				readonly
+			/>
+			@if (!endDateValid) {
+				<small class="d-block invalid-feedback">
+					{{ configuration.language.feedback.required.endDate }}
+				</small>
+			}
+		</div>
+	</div>
+
+	<ng-template #footerTemplate>
+		<hr class="my-2" />
+		<div class="d-flex justify-content-end m-2">
+			<button
+				type="button"
+				class="btn btn-secondary btn-sm"
+				(click)="onDateSelection(null); datepicker.close()"
+			>
+				{{ configuration.language.button.reset }}
+			</button>
+		</div>
+	</ng-template>
+}

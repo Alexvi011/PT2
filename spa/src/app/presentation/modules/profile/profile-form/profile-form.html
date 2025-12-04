@@ -1,0 +1,219 @@
+@defer {
+	<app-breadcrumb [route]="path" [isCreation]="viewModel.isCreation" />
+
+	<section id="profile-form" class="user-select-none">
+		<form #form="ngForm" (ngSubmit)="onSave()">
+			<p class="text-body-tertiary fw-bold">
+				{{ configuration.language.title.generalInformation }}
+			</p>
+
+			<div class="row g-3 mb-3">
+				<div class="col-12 col-sm-5 col-md-4">
+					<label class="col-form-label" for="name" required>
+						{{ configuration.language.label.name }}
+					</label>
+					<input
+						#name="ngModel"
+						[(ngModel)]="record.name"
+						name="name"
+						id="name"
+						type="text"
+						class="form-control"
+						[maxLength]="50"
+						[class.is-incorrect]="name.touched && name.invalid"
+						required
+					/>
+					<span [class.d-block]="name.touched && name.invalid" class="invalid-feedback">
+						@if (name.errors?.["required"]) {
+							{{ configuration.language.feedback.required.name }}
+						}
+						@if (name.errors?.["invalid_chars"]) {
+							{{ configuration.language.feedback.structure.name }}
+						}
+					</span>
+				</div>
+
+				<div class="col-12 col-sm-7 col-md-8">
+					<label class="col-form-label" for="description">
+						{{ configuration.language.label.description }}
+					</label>
+					<input
+						#description="ngModel"
+						[(ngModel)]="record.description"
+						name="description"
+						id="description"
+						type="text"
+						class="form-control"
+						[maxLength]="150"
+					/>
+					<span
+						[class.d-block]="description.touched && description.invalid"
+						class="invalid-feedback"
+					>
+						@if (description.errors?.["invalid_chars"]) {
+							{{ configuration.language.feedback.structure.description }}
+						}
+					</span>
+				</div>
+			</div>
+
+			<div class="table-responsive">
+				<table class="table table-borderless align-middle">
+					<thead class="table-light text-center user-select-none">
+						<tr>
+							<th class="text-start">
+								<div class="form-check m-0">
+									<input
+										type="checkbox"
+										class="form-check-input"
+										id="axises"
+										(change)="onMatrixChange()"
+									/>
+									<label class="form-check-label" for="axises">
+										{{ configuration.language.column.screen }}
+									</label>
+								</div>
+							</th>
+							<th class="text-start text-truncate">
+								<div class="form-check m-0">
+									<input
+										type="checkbox"
+										class="form-check-input axis"
+										id="axisy_1"
+										(change)="onAxisYChange(1)"
+										(keypress)="onAxisYChange(1)"
+									/>
+									<label class="form-check-label" for="axisy_1">
+										{{ configuration.language.column.query }}
+									</label>
+								</div>
+							</th>
+							<th class="text-start text-truncate">
+								<div class="form-check m-0">
+									<input
+										type="checkbox"
+										class="form-check-input axis"
+										id="axisy_2"
+										(change)="onAxisYChange(2)"
+										(keypress)="onAxisYChange(2)"
+									/>
+									<label class="form-check-label" for="axisy_2">
+										{{ configuration.language.column.detail }}
+									</label>
+								</div>
+							</th>
+							<th class="text-start text-truncate">
+								<div class="form-check m-0">
+									<input
+										type="checkbox"
+										class="form-check-input axis"
+										id="axisy_3"
+										(change)="onAxisYChange(3)"
+										(keypress)="onAxisYChange(3)"
+									/>
+									<label class="form-check-label" for="axisy_3">
+										{{ configuration.language.column.create }}
+									</label>
+								</div>
+							</th>
+							<th class="text-start text-truncate">
+								<div class="form-check m-0">
+									<input
+										type="checkbox"
+										class="form-check-input axis"
+										id="axisy_4"
+										(change)="onAxisYChange(4)"
+										(keypress)="onAxisYChange(4)"
+									/>
+									<label class="form-check-label" for="axisy_4">
+										{{ configuration.language.column.update }}
+									</label>
+								</div>
+							</th>
+							<th class="text-start text-truncate">
+								<div class="form-check m-0">
+									<input
+										type="checkbox"
+										class="form-check-input axis"
+										id="axisy_5"
+										(change)="onAxisYChange(5)"
+										(keypress)="onAxisYChange(5)"
+									/>
+									<label class="form-check-label" for="axisy_5">
+										{{ configuration.language.column.delete }}
+									</label>
+								</div>
+							</th>
+						</tr>
+					</thead>
+					@for (module of record.modules; track $index) {
+						<tbody class="table-group-divider">
+							<tr>
+								<td class="text-secondary py-1" colspan="7">
+									<small>{{ module.name }}</small>
+								</td>
+							</tr>
+							@for (screen of module.screens; track $index) {
+								<tr>
+									<td class="align-middle">
+										<div class="form-check m-0">
+											<input
+												type="checkbox"
+												class="form-check-input {{ configuration.buildId('axis') }}"
+												id="{{ configuration.buildId('axisx', screen.id) }}"
+												(change)="onAxisXChange(screen.id)"
+											/>
+											<label
+												class="form-check-label"
+												for="{{ configuration.buildId('axisx', screen.id) }}"
+											>
+												{{ screen.name }}
+											</label>
+										</div>
+									</td>
+									@for (function of screen.access; track $index) {
+										<td class="text-center">
+											@if (function.isAllowed) {
+												<div class="form-check m-0">
+													<input
+														type="checkbox"
+														class="form-check-input profile-access
+														{{ configuration.buildId('axisx', screen.id) }}
+														{{ configuration.buildId('axisy', function.id) }}"
+														id="{{
+															configuration.buildId('axisx', screen.id, 'axisy', function.id)
+														}}"
+														[checked]="function.isEnabled"
+														(change)="onStateChange(screen.id, function.id)"
+													/>
+													<label
+														class="form-check-label"
+														for="{{
+															configuration.buildId('axisx', screen.id, 'axisy', function.id)
+														}}"
+													>
+														<span class="visually-hidden">
+															{{ function.name }}
+														</span>
+													</label>
+												</div>
+											}
+										</td>
+									}
+								</tr>
+							}
+						</tbody>
+					}
+				</table>
+			</div>
+
+			<app-button-confirm
+				[isCreation]="viewModel.isCreation"
+				[isDisabled]="!form.valid"
+				(canceling)="onNavigate()"
+			/>
+		</form>
+	</section>
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="2" />
+}

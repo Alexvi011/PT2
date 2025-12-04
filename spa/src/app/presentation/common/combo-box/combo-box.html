@@ -1,0 +1,124 @@
+<div class="combo-box-menu user-select-none">
+	<label for="{{ id }}textSelection" class="visually-hidden"> textSelection </label>
+	<input
+		#textSelection="ngModel"
+		[(ngModel)]="combo.textSelection"
+		type="text"
+		name="textSelection"
+		id="{{ id }}textSelection"
+		class="form-select cursor-pointer"
+		[class.is-incorrect]="textSelection.touched && textSelection.invalid"
+		(click)="disabled ? (showOptions = false) : (showOptions = !showOptions)"
+		[required]="required"
+		[placeholder]="configuration.language.placeholder.select"
+		readonly
+		(mouseenter)="inside = true"
+		(mouseleave)="inside = false; onCloseOptions()"
+	/>
+	<span class="invalid-feedback" [class.d-block]="textSelection.touched && textSelection.invalid">
+		{{ errorMessage }}
+	</span>
+
+	<div
+		class="combo-box-options"
+		[class.d-block]="showOptions"
+		[class.d-none]="!showOptions"
+		(mouseenter)="inside = true"
+		(mouseleave)="inside = false; onCloseOptions()"
+	>
+		<div class="combo-box-search">
+			<div class="input-group">
+				@if (multiselect && showOptionAll && anyOptions) {
+					<div class="input-group-text bg-transparent border-0 ps-0">
+						<input
+							#checkboxOptAll
+							type="checkbox"
+							class="form-check-input"
+							id="{{ configuration.buildId('checkboxGroup', id) }}"
+							name="{{ configuration.buildId('checkboxGroup', id) }}"
+							[checked]="optAllChecked"
+							(change)="onCheckboxAll(checkboxOptAll.checked)"
+							placement="top"
+							ngbTooltip="{{ configuration.language.tooltip.selectAll }}"
+							container="body"
+						/>
+						<label for="{{ configuration.buildId('checkboxGroup', id) }}">
+							<span class="visually-hidden">
+								{{ configuration.language.label.selectAll }}
+							</span>
+						</label>
+					</div>
+				}
+				@if (allowSearch) {
+					<input
+						#busqueda
+						id="{{ id }}ComboSearch"
+						type="text"
+						placeholder="{{ configuration.language.placeholder.search }}"
+						class="form-control form-control-plaintext"
+						[maxLength]="50"
+					/>
+				}
+			</div>
+
+			@if (allowSearch || (multiselect && showOptionAll)) {
+				<hr class="mt-0 mb-1" />
+			}
+		</div>
+
+		@if (!anyOptions) {
+			<span class="combo-box-option font-italic text-center small">
+				{{ configuration.language.title.dataEmpty }}
+			</span>
+		} @else if (multiselect) {
+			@for (option of filteredOptions; track $index) {
+				<div class="combo-box-option">
+					<div class="form-check">
+						<input
+							type="checkbox"
+							name="{{ configuration.buildId('withCheck', id) }}"
+							id="{{ configuration.buildId('m', id, option.key) }}"
+							class="form-check-input {{ configuration.buildId('asa-combo-option', id) }}"
+							[checked]="onIsChecked(option.key)"
+							(change)="onMultiOptionClick(option, $event.target)"
+							[disabled]="disabled"
+						/>
+						<label
+							class="form-check-label d-block"
+							for="{{ configuration.buildId('m', id, option.key) }}"
+							[innerHtml]="onSearchMatch(option.value)"
+						>
+							<span class="visually-hidden">{{ option.value }}</span>
+						</label>
+					</div>
+				</div>
+			}
+		} @else {
+			@for (option of filteredOptions; track $index) {
+				<div class="combo-box-option">
+					<div class="form-check">
+						<input
+							type="radio"
+							name="{{ configuration.buildId('withRadio', id) }}"
+							id="{{ configuration.buildId('s', id, option.key) }}"
+							class="form-check-input {{ configuration.buildId('asa-combo-option', id) }}"
+							[checked]="onIsChecked(option.key)"
+							(change)="onOptionClick(option, $event.target)"
+							[disabled]="disabled"
+						/>
+
+						<label
+							class="form-check-label d-block"
+							for="{{ configuration.buildId('s', id, option.key) }}"
+							[innerHtml]="onSearchMatch(option.value)"
+						>
+							<span class="visually-hidden">
+								{{ option.value }}
+							</span>
+						</label>
+					</div>
+				</div>
+			}
+		}
+	</div>
+</div>

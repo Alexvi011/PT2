@@ -1,0 +1,35 @@
+<header id="header-content" class="text-bg-dark d-block w-100 p-3 border-bottom">
+	<div class="hstack gap-3">
+		<a class="cursor-pointer" (click)="onNavigate()">
+			<img [src]="srcImage" alt="logo_asa" class="logo_asa" />
+		</a>
+
+		<app-menu />
+
+		<h4 class="m-auto text-center text-success fw-semibold">
+			{{ configuration.language.app.long_name }}
+		</h4>
+
+		<div ngbDropdown>
+			<button
+				type="button"
+				ngbDropdownToggle
+				class="btn btn-dark d-flex flex-row align-items-center"
+				data-bs-toggle="dropdown"
+			>
+				<span class="d-flex flex-column ms-2">
+					{{ storage.session.UserName }}
+					<small class="text-secondary">{{ storage.session.ProfileName }}</small>
+				</span>
+			</button>
+			<ul ngbDropdownMenu class="dropdown-menu-dark">
+				<li>
+					<button ngbDropdownItem type="button" (click)="onLogout()">
+						<i class="bi bi-box-arrow-right me-2"></i>
+						{{ configuration.language.button.logout }}
+					</button>
+				</li>
+			</ul>
+		</div>
+	</div>
+</header>

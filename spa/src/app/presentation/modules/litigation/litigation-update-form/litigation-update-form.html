@@ -1,0 +1,164 @@
+@defer {
+	<app-breadcrumb [route]="path" [isCreation]="false" [specialName]="'Expediente'" />
+
+	<section id="litigation-form" class="user-select-none">
+		<p class="text-body-tertiary fw-bold">
+			{{ configuration.language.title.generalInformation }}
+		</p>
+
+		<div class="row g-3 mb-3">
+			<div class="col-6">
+				<label class="col-form-label" for="alias">
+					{{ configuration.language.label.casefile }}
+				</label>
+				<input [value]="record.alias" type="text" id="alias" class="form-control" disabled />
+			</div>
+
+			<div class="col-6">
+				<label class="col-form-label" for="clasification">
+					{{ configuration.language.label.clasification }}
+				</label>
+				<input
+					[value]="record.clasification"
+					id="clasification"
+					type="text"
+					class="form-control"
+					disabled
+				/>
+			</div>
+
+			<div class="col-6">
+				<label class="col-form-label" for="subject">
+					{{ configuration.language.label.subject }}
+				</label>
+				<input [value]="record.subject" id="subject" type="text" class="form-control" disabled />
+			</div>
+
+			@if (record.subjectId === 4) {
+				<div class="col-6">
+					<label class="col-form-label" for="administration">
+						{{ configuration.language.label.administration }}
+					</label>
+					<input
+						[value]="record.administration"
+						id="administration"
+						type="text"
+						class="form-control"
+						disabled
+					/>
+				</div>
+			}
+		</div>
+
+		<div class="hstack gap-3">
+			<button type="button" class="btn btn-info ms-auto" (click)="onOpenModal(modalConfirmClose)">
+				{{ configuration.language.button.close }}
+			</button>
+			<div class="vr"></div>
+			<button type="button" class="btn btn-success" (click)="onOpenModal(modalConfirmConclude)">
+				{{ configuration.language.button.conclude }}
+			</button>
+		</div>
+
+		@if (record && tabs.length > 0) {
+			<hr />
+
+			<ul
+				ngbNav
+				#nav="ngbNav"
+				class="nav-tabs nav-justified"
+				[(activeId)]="tabActiveId"
+				[destroyOnHide]="true"
+			>
+				@for (tab of tabs; track $index) {
+					@if (tab.key == 1) {
+						<li [ngbNavItem]="1" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-identification-tab [litigation]="record" />
+							</ng-template>
+						</li>
+					}
+
+					@if (tab.key == 2) {
+						<li [ngbNavItem]="2" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-tax-entity-tab [litigation]="record" />
+							</ng-template>
+						</li>
+					}
+
+					@if (tab.key == 3) {
+						<li [ngbNavItem]="3" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-procedure-tab [litigation]="record" />
+							</ng-template>
+						</li>
+					}
+
+					@if (tab.key == 7) {
+						<li [ngbNavItem]="7" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-resolution-tab [litigation]="record" />
+							</ng-template>
+						</li>
+					}
+
+					@if (tab.key == 4) {
+						<li [ngbNavItem]="4" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-lawsuit-tab [litigation]="record" />
+							</ng-template>
+						</li>
+					}
+
+					@if (tab.key == 5) {
+						<li [ngbNavItem]="5" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-judicial-action-tab [litigation]="record" />
+							</ng-template>
+						</li>
+					}
+
+					@if (tab.key == 6) {
+						<li [ngbNavItem]="6" [destroyOnHide]="true">
+							<button ngbNavLink class="text-truncate">{{ tab.value }}</button>
+							<ng-template ngbNavContent>
+								<app-remedy-tab [litigation]="record" />
+							</ng-template>
+						</li>
+					}
+				}
+			</ul>
+
+			<div class="card border-top-0 rounded-top-0">
+				<div class="card-body">
+					<div [ngbNavOutlet]="nav"></div>
+				</div>
+			</div>
+		}
+	</section>
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="2" />
+}
+
+<ng-template #modalConfirmClose let-d="dismiss">
+	<app-modal-confirm
+		[type]="'close-litigation'"
+		(confirm)="onCloseCasefile(); d()"
+		(scape)="d()"
+	></app-modal-confirm>
+</ng-template>
+
+<ng-template #modalConfirmConclude let-d="dismiss">
+	<app-modal-confirm
+		[type]="'conclude-litigation'"
+		(confirm)="onConcludeCasefile(); d()"
+		(scape)="d()"
+	></app-modal-confirm>
+</ng-template>

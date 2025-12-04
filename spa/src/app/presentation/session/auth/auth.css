@@ -1,0 +1,45 @@
+.layout-bg {
+	height: calc(100vh - 45px);
+	overflow-y: auto;
+	overflow-x: hidden;
+	position: relative;
+}
+
+.layout-img {
+	height: 5rem;
+}
+
+/* sm */
+@media (min-width: 576px) {
+	.layout-img {
+		height: 6.5rem;
+	}
+}
+
+/* md */
+@media (min-width: 768px) {
+	.layout-img {
+		height: 8rem;
+	}
+}
+
+/* lg */
+@media (min-width: 992px) {
+	.layout-img {
+		height: 9.5rem;
+	}
+}
+
+/* xl */
+@media (min-width: 1200px) {
+	.layout-img {
+		height: 10rem;
+	}
+}
+
+/* xxl */
+@media (min-width: 1400px) {
+	.layout-img {
+		height: 10rem;
+	}
+}

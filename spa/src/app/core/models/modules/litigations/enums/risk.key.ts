@@ -1,0 +1,5 @@
+export enum RiskKey {
+	high = 2,
+	medium = 3,
+	low = 4,
+}

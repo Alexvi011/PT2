@@ -1,0 +1,58 @@
+<form #form="ngForm" (ngSubmit)="onSubmit()">
+	<div class="row g-3">
+		<div class="col-12">
+			<div class="form-floating">
+				<input
+					type="text"
+					id="username"
+					name="username"
+					class="form-control"
+					required
+					#username="ngModel"
+					[(ngModel)]="request.username"
+					[placeholder]="configuration.language.placeholder.username"
+					[class.is-incorrect]="username.touched && username.invalid"
+				/>
+				<label for="username" required>
+					{{ configuration.language.label.username }}
+				</label>
+			</div>
+			<span class="invalid-feedback" [class.d-block]="username.touched && username.invalid">
+				@if (username.errors?.["required"]) {
+					{{ configuration.language.feedback.required.username }}
+				}
+			</span>
+		</div>
+
+		<div class="col-12">
+			<div class="form-floating">
+				<input
+					type="password"
+					id="password"
+					name="password"
+					class="form-control"
+					required
+					#password="ngModel"
+					[(ngModel)]="request.password"
+					[placeholder]="configuration.language.placeholder.password"
+					[class.is-incorrect]="password.touched && password.invalid"
+				/>
+				<label for="password" required>
+					{{ configuration.language.label.password }}
+				</label>
+			</div>
+			<span class="invalid-feedback" [class.d-block]="password.touched && password.invalid">
+				@if (password.errors?.["required"]) {
+					{{ configuration.language.feedback.required.password }}
+				}
+			</span>
+		</div>
+
+		<div class="col-12">
+			<button type="submit" class="btn btn-lg btn-success w-100" [disabled]="!form.valid">
+				<i class="bi bi-box-arrow-in-right me-2"></i>
+				{{ configuration.language.button.login }}
+			</button>
+		</div>
+	</div>
+</form>

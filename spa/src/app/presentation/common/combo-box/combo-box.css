@@ -1,0 +1,50 @@
+.combo-box-menu {
+	position: relative;
+	display: block;
+	width: 100%;
+}
+
+.combo-box-menu .combo-box-options {
+	position: absolute;
+	width: 100%;
+	left: 0;
+	top: calc(1.5em + 1rem + calc(var(--bs-border-width) * 2));
+	border-radius: 0.25rem;
+	padding: 0;
+	height: auto;
+	max-height: 226px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	transition: 0.35s linear 0.2s;
+	z-index: 10;
+	background-color: var(--bs-body-bg);
+	box-shadow: 0 2px 5px 1px #16161644;
+}
+
+.combo-box-menu .combo-box-options .combo-box-search {
+	position: -webkit-sticky;
+	position: sticky;
+	top: 0;
+	width: 100%;
+	z-index: 11;
+	padding: 0.5rem 0.75rem 0 0.75rem;
+	background-color: var(--bs-body-bg);
+}
+
+.combo-box-menu .combo-box-options .combo-box-option {
+	display: block;
+	padding: 0.25rem 0.75rem;
+	cursor: default;
+}
+
+.combo-box-menu .combo-box-options .combo-box-option:first-child {
+	padding-top: 0.5rem;
+}
+
+.combo-box-menu .combo-box-options .combo-box-option:last-child {
+	padding-bottom: 0.5rem;
+}
+
+.combo-box-menu .combo-box-options .combo-box-option .form-check:hover {
+	color: var(--bs-dark-text-emphasis);
+}

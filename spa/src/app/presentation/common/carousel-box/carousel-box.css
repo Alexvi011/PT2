@@ -1,0 +1,12 @@
+.carousel-container {
+	position: relative;
+	display: block;
+	width: 500px;
+	height: 500px;
+}
+
+img.carousel-image {
+	width: 100%;
+	height: 100%;
+	object-fit: contain !important;
+}

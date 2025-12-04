@@ -1,0 +1,26 @@
+<section id="auth-layout" class="layout-bg">
+	<div class="text-bg-success mx-3 my-4 p-4 rounded">
+		<h3 class="m-0 text-center">
+			{{ configuration.language.app.long_name }}
+			<br />
+			({{ configuration.language.app.short_name }})
+		</h3>
+	</div>
+	<div class="container">
+		<div class="d-flex justify-content-center mb-4">
+			<img src="assets/media/images/logotipo_asa.png" alt="logo_asa" class="layout-img" />
+		</div>
+
+		<div class="text-bg-success p-2 mb-4 rounded">
+			<h5 class="m-0 text-center">
+				{{ configuration.language.title.login }}
+			</h5>
+		</div>
+
+		<div class="row justify-content-center mb-4">
+			<div class="col-12 col-sm-12 col-md-8 col-lg-7 col-xl-6 col-xxl-5">
+				<router-outlet />
+			</div>
+		</div>
+	</div>
+</section>

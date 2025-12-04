@@ -1,0 +1,111 @@
+@defer {
+	@if (litigation) {
+		<section id="resolution-tab-form" class="user-select-none">
+			<div class="row g-3">
+				<div class="col-3">
+					<label class="col-form-label" for="det-resolution">
+						{{ configuration.language.label.resolution }}
+					</label>
+					<input
+						[value]="detail.resolution"
+						type="text"
+						id="det-resolution"
+						class="form-control"
+						disabled
+					/>
+				</div>
+
+				<div class="col-3">
+					<label class="col-form-label" for="det-notificationDate">
+						{{ configuration.language.label.notificationDate }}
+					</label>
+					<input
+						[value]="detail.notificationDate | date: configuration.settings.datetime.dateTimeFormat"
+						type="text"
+						id="det-notificationDate"
+						class="form-control"
+						disabled
+					/>
+				</div>
+			</div>
+
+			<hr />
+
+			<div class="text-end">
+				<button type="button" class="btn btn-primary ms-2" (click)="showForm = !showForm">
+					<i class="bi bi-plus-lg"></i>
+					{{ configuration.language.button.create }}
+				</button>
+			</div>
+
+			@if (showForm) {
+				<form #form="ngForm" (ngSubmit)="onSave()">
+					<div class="row g-3 mb-3">
+						<div class="col-4">
+							<label class="col-form-label" for="resolutionId">
+								{{ configuration.language.label.resolution }}
+							</label>
+							<app-combo-box
+								[id]="'resolutionId'"
+								[(index)]="record.resolutionId"
+								[required]="false"
+								[options]="viewModel.resolutions"
+							/>
+							<input
+								#resolutionId="ngModel"
+								[(ngModel)]="record.resolutionId"
+								name="resolutionId"
+								type="number"
+								hidden
+							/>
+						</div>
+
+						<div class="col-auto">
+							<label class="col-form-label" for="notification-date">
+								{{ configuration.language.label.notificationDate }}
+							</label>
+
+							<div class="d-flex justify-content-start">
+								<app-date-box
+									[id]="'notification-date'"
+									[startDate]="record.notificationDate"
+									[byPeriod]="false"
+								/>
+
+								<app-time-box
+									[id]="'notification-time'"
+									[startTime]="record.notificationTime"
+									class="ms-3"
+								/>
+							</div>
+
+							<input
+								#notificationDate="ngModel"
+								[(ngModel)]="record.notificationDate"
+								name="notificationDate"
+								type="date"
+								hidden
+							/>
+
+							<input
+								#notificationTime="ngModel"
+								[(ngModel)]="record.notificationTime"
+								name="notificationTime"
+								type="time"
+								hidden
+							/>
+						</div>
+					</div>
+
+					<app-button-confirm
+						[isCreation]="true"
+						(canceling)="onCancel()"
+						[isDisabled]="!form.valid"
+					/>
+				</form>
+			}
+		</section>
+	}
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="3" />
+}

@@ -1,0 +1,23 @@
+@if (breadcrumb) {
+	<ol class="breadcrumb user-select-none border-0" style="--bs-breadcrumb-divider: &quot;>&quot;">
+		<li class="breadcrumb-item">
+			{{ breadcrumb.module }}
+		</li>
+
+		<li class="breadcrumb-item" [class.active]="!applySubtitle">
+			@if (!applySubtitle) {
+				{{ breadcrumb.screen }}
+			} @else {
+				<a class="cursor-pointer" (click)="onNavigate()">
+					{{ breadcrumb.screen }}
+				</a>
+			}
+		</li>
+
+		@if (applySubtitle) {
+			<li class="breadcrumb-item active">
+				<span class="page-subtitle">{{ subtitle }}</span>
+			</li>
+		}
+	</ol>
+}

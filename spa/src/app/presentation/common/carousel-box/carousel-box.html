@@ -1,0 +1,16 @@
+@if (images) {
+	<ngb-carousel
+		[interval]="1500"
+		[pauseOnHover]="pauseOnHover"
+		[showNavigationArrows]="showArrows"
+		[showNavigationIndicators]="showIndicators"
+	>
+		@for (img of images; track $index) {
+			<ng-template ngbSlide>
+				<div class="carousel-container">
+					<img [src]="img" alt="slider" class="carousel-image rounded" loading="lazy" />
+				</div>
+			</ng-template>
+		}
+	</ngb-carousel>
+}

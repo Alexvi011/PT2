@@ -1,0 +1,27 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"outDir": "./out-tsc/app",
+		"types": ["node", "@angular/localize"],
+		"paths": {
+			"@shared/*": ["./src/app/shared/*"],
+			"@assets/*": ["./src/assets/*"],
+			"@env/*": ["./src/environments/*"],
+			"@domain/*": ["./src/app/domain/*"],
+			"@infrastructure/*": ["./src/app/infrastructure/*"],
+			"@core-common/*": ["./src/app/core/models/common/*"],
+			"@core-layout/*": ["./src/app/core/models/layout/*"],
+			"@core-modules/*": ["./src/app/core/models/modules/*"],
+			"@core-session/*": ["./src/app/core/models/session/*"],
+			"@core-use-cases/*": ["./src/app/core/use-cases/*"],
+			"@presentation-common/*": ["./src/app/presentation/common/*"],
+			"@presentation-layout/*": ["./src/app/presentation/layout/*"],
+			"@presentation-modules/*": ["./src/app/presentation/modules/*"],
+			"@presentation-session/*": ["./src/app/presentation/session/*"]
+		}
+	},
+	"include": ["src/**/*.ts"],
+	"exclude": ["src/**/*.spec.ts"]
+}

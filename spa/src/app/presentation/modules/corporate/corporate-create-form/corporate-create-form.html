@@ -1,0 +1,151 @@
+@defer {
+    <app-breadcrumb [route]="path" [isCreation]="viewModel.isCreation" />
+ 
+    <section id="user-form" class="user-select-none">
+        <form #form="ngForm" (ngSubmit)="onSave()">
+            
+            <div class="row g-3 mb-3">
+                <div class="col-4">
+                    <label class="col-form-label" for="date" required>
+						{{ configuration.language.label.date }}
+					</label>
+                    <app-date-box
+                        [required]="true"
+                        [startDate]="record.date"
+                        [byPeriod]="false" 
+                    />
+                    <input
+                        #date="ngModel"
+                        [(ngModel)]="record.date"
+                        name="date"
+                        type="date"
+                    />
+                </div>  
+            </div>
+
+			<div class="row g-3 mb-3">
+				<div class="col-4">
+					<label class="col-form-label" for="name" required>
+						{{ configuration.language.label.name }}
+					</label>
+
+                    <input
+						type="text"
+						class="form-control"
+                        [required]="true"
+
+                        [id]="name"               
+                        name="name"
+                        #name="ngModel"
+						[(ngModel)]="record.name"
+					/>
+                </div>
+                <div class="col-4">
+                    <label class="col-form-label" for="paternalSurname" required>
+						{{ configuration.language.label.paternal }}
+					</label>
+                    <input
+                       	type="text"
+						class="form-control"
+                        [required]="true"
+
+                        [id]="paternalSurname"               
+                        name="paternalSurname"
+                        #paternalSurname="ngModel"
+						[(ngModel)]="record.paternalSurname"                       
+					/>
+                </div>
+                <div class="col-4">
+                    <label class="col-form-label" for="maternalSurname" required>
+						{{ configuration.language.label.maternal }}
+					</label>
+                    <input
+                        type="text"
+						class="form-control"
+                        [required]="true"
+
+                        [id]="maternalSurname"               
+                        name="maternalSurname"
+                        #maternalSurname="ngModel"
+						[(ngModel)]="record.maternalSurname"                           
+					/>
+                </div>
+            </div>
+			
+            <div class="row g-3 mb-3">
+                <div class="col-4">
+                    <label class="col-form-label" for="communicationTypeId" required>
+						{{ configuration.language.label.communicationType }}
+					</label>
+                    <app-combo-box
+                        [id]="'communicationTypeId'"
+                        [(index)]="record.communicationTypeId"
+                        [required]="true"
+						[options]="viewModel.communicationType"
+                        [errorMessage]="configuration.language.feedback.required.communicationTypeId"
+					/>
+                    <input
+						#communicationTypeId="ngModel"
+						[(ngModel)]="record.communicationTypeId"
+						name="communicationTypeId"
+						type="number"
+						required
+                        hidden
+					/>
+                </div>                     
+                <div class="col-4">
+                    <label class="col-form-label" for="moralityPerson" required>
+                        {{ configuration.language.label.moralityPerson }}
+                    </label>
+                    <div class="form-check m-0">
+                        <input
+                            #moralityPerson="ngModel"
+                            [(ngModel)]="record.moralityPerson"
+                            type="checkbox"
+                            name="moralityPerson"
+                            id="moralityPerson"
+                            class="form-check-input"
+                        />
+                    </div>
+                </div>
+
+                @if (record.moralityPerson) {
+                <div class="col-4">
+                    <label class="col-form-label" for="socialReason" required>
+						{{ configuration.language.label.socialReason }}
+					</label>
+                    <input
+                        type="text"
+						class="form-control"
+                        [required]="true"
+
+                        [id]="socialReason"               
+                        name="socialReason"
+                        #socialReason="ngModel"
+						[(ngModel)]="record.socialReason" 
+					/>
+                </div>
+                }           
+            </div>
+
+			<div class="row g-3 mb-3">
+				<div class="col-4">
+					<label class="col-form-label" for="evidenceFile" required>
+						{{ configuration.language.label.evidenceFile }}
+					</label>
+					<app-file-box />
+				</div>
+			</div>
+
+			<app-button-confirm
+				[isCreation]="viewModel.isCreation"
+				[isDisabled]="!form.valid"
+				(canceling)="onNavigate(0)"
+			/>
+		</form>
+	</section>
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="2" />
+} @error {
+	<app-not-loaded />
+}

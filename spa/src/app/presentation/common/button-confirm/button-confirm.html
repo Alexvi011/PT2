@@ -1,0 +1,26 @@
+<hr />
+<div class="d-block w-100 text-end mb-3">
+	<ng-template #msjCancel>
+		{{
+			isCreation
+				? configuration.language.tooltip.cancelCreate
+				: configuration.language.tooltip.cancelUpdate
+		}}
+	</ng-template>
+	<button
+		type="button"
+		id="btn-cancel"
+		class="btn btn-danger me-2"
+		(click)="onCancel()"
+		[ngbTooltip]="msjCancel"
+		tooltipClass="tooltip-cancel"
+		placement="start"
+		container="body"
+	>
+		{{ configuration.language.button.cancel }}
+	</button>
+
+	<button type="submit" id="btn-save" class="btn btn-success" [disabled]="isDisabled">
+		{{ configuration.language.button.save }}
+	</button>
+</div>

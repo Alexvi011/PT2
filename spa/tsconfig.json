@@ -1,0 +1,65 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+	"compileOnSave": false,
+	"compilerOptions": {
+		// Environment setup & latest features
+		"lib": ["ES2022", "DOM"],
+		"target": "es2022",
+		"module": "es2022",
+		"moduleDetection": "force",
+		"jsx": "react-jsx",
+
+		// Bundler mode
+		"moduleResolution": "bundler",
+		// "allowImportingTsExtensions": true,
+		// "verbatimModuleSyntax": true,
+		// "noEmit": true,
+
+		// Best practices
+		"noImplicitOverride": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"skipLibCheck": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"forceConsistentCasingInFileNames": true,
+
+		// Some stricter flags (disabled by default)
+		"noPropertyAccessFromIndexSignature": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noEmitOnError": true,
+		"removeComments": true,
+		"allowUnreachableCode": false,
+
+		// Recommended Options
+		"strict": true,
+		"isolatedModules": true,
+		"noUncheckedSideEffectImports": true,
+		"importHelpers": true,
+		"experimentalDecorators": false,
+
+		// Other Outputs
+		"sourceMap": true,
+		"declaration": true,
+		"declarationMap": true,
+
+		// JavaScript Support
+		"allowJs": true,
+		"checkJs": true
+	},
+	"angularCompilerOptions": {
+		"strictTemplates": true,
+		"strictInjectionParameters": true,
+		"strictInputAccessModifiers": true,
+		"typeCheckHostBindings": true,
+		"enableI18nLegacyMessageIdFormat": false
+	},
+	"files": [],
+	"references": [
+		{
+			"path": "./tsconfig.app.json"
+		}
+	]
+}

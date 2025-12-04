@@ -1,0 +1,18 @@
+<div class="modal-header user-select-none">
+	<span class="fw-semibold">{{ questionHeader }}</span>
+	<button type="button" class="btn modal-btn-close" aria-label="Close" (click)="eventClose()">
+		<span class="visually-hidden">X</span>
+		<i class="bi bi-x-lg"></i>
+	</button>
+</div>
+<div class="modal-body d-block border-0 user-select-none">
+	<span [innerHtml]="questionBody"></span>
+</div>
+<div class="modal-footer p-2 d-flex justify-content-center border-0 user-select-none">
+	<button type="button" id="btnNegar" class="btn btn-danger" (click)="eventClose()">
+		{{ configuration.language.button.no }}
+	</button>
+	<button type="button" id="btnAfirmar" class="btn btn-success" (click)="eventConfirm()">
+		{{ configuration.language.button.yes }}
+	</button>
+</div>

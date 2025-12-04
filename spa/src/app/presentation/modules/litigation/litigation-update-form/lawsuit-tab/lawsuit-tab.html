@@ -1,0 +1,154 @@
+@defer {
+	@if (litigation) {
+		<section id="lawsuit-tab-form" class="user-select-none">
+			<form #form="ngForm" (ngSubmit)="onSave()">
+				<div class="row g-3 mb-3">
+					@if (viewModel.isNumberEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="number">
+								{{ configuration.language.label.number }}
+							</label>
+							<input
+								#number="ngModel"
+								[(ngModel)]="record.number"
+								type="text"
+								name="number"
+								id="number"
+								class="form-control"
+							/>
+						</div>
+					}
+
+					@if (viewModel.isJudicialAuthorityEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="judicialAuthorityId">
+								{{ configuration.language.label.judicialAuthority }}
+							</label>
+							<app-combo-box
+								[id]="'judicialAuthorityId'"
+								[(index)]="record.judicialAuthorityId"
+								[required]="false"
+								[options]="viewModel.judicialAuthorities"
+							/>
+							<input
+								#judicialAuthorityId="ngModel"
+								[(ngModel)]="record.judicialAuthorityId"
+								name="judicialAuthorityId"
+								type="number"
+								hidden
+							/>
+						</div>
+					}
+
+					@if (viewModel.isLawsuitTypeEnabled) {
+						<div class="col-4">
+							<label class="col-form-label" for="lawsuitTypeId">
+								{{ configuration.language.label.lawsuitType }}
+							</label>
+							<app-combo-box
+								[id]="'lawsuitTypeId'"
+								[(index)]="record.lawsuitTypeId"
+								[required]="false"
+								[options]="viewModel.lawsuitTypes"
+							/>
+							<input
+								#lawsuitTypeId="ngModel"
+								[(ngModel)]="record.lawsuitTypeId"
+								name="lawsuitTypeId"
+								type="number"
+								hidden
+							/>
+						</div>
+					}
+
+					<div class="col-4">
+						<label class="col-form-label" for="dispositionId">
+							{{ configuration.language.label.disposition }}
+						</label>
+						<app-combo-box
+							[id]="'dispositionId'"
+							[(index)]="record.dispositionId"
+							[required]="false"
+							[options]="viewModel.dispositions"
+						/>
+						<input
+							#dispositionId="ngModel"
+							[(ngModel)]="record.dispositionId"
+							name="dispositionId"
+							type="number"
+							hidden
+						/>
+					</div>
+
+					<div class="col-3">
+						<label class="col-form-label" for="procedural-satus">
+							{{ configuration.language.label.proceduralStatus }}
+						</label>
+						<input
+							#proceduralStatus="ngModel"
+							[(ngModel)]="record.proceduralStatus"
+							type="text"
+							name="proceduralStatus"
+							id="procedural-satus"
+							class="form-control"
+						/>
+					</div>
+
+					<div class="col-auto">
+						<label class="col-form-label" for="filing-date">
+							{{ configuration.language.label.filingDate }}
+						</label>
+						<app-date-box [id]="'filing-date'" [startDate]="record.filingDate" [byPeriod]="false" />
+						<input
+							#filingDate="ngModel"
+							[(ngModel)]="record.filingDate"
+							name="filingDate"
+							type="date"
+							hidden
+						/>
+					</div>
+
+					<div class="col-auto">
+						<label class="col-form-label" for="resolution-date">
+							{{ configuration.language.label.resolutionDate }}
+						</label>
+						<app-date-box
+							[id]="'resolution-date'"
+							[startDate]="record.resolutionDate"
+							[byPeriod]="false"
+						/>
+						<input
+							#resolutionDate="ngModel"
+							[(ngModel)]="record.resolutionDate"
+							name="resolutionDate"
+							type="date"
+							hidden
+						/>
+					</div>
+
+					<div class="col-auto">
+						<label class="col-form-label" for="closing-date">
+							{{ configuration.language.label.closingDate }}
+						</label>
+						<app-date-box
+							[id]="'closing-date'"
+							[startDate]="record.closingDate"
+							[byPeriod]="false"
+						/>
+						<input
+							#closingDate="ngModel"
+							[(ngModel)]="record.closingDate"
+							name="closingDate"
+							type="date"
+							hidden
+						/>
+					</div>
+				</div>
+
+				<app-button-confirm [isCreation]="true" [isDisabled]="!form.valid" />
+			</form>
+		</section>
+	}
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="3" />
+}

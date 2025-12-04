@@ -1,0 +1,124 @@
+@defer {
+	@if (instrument) {
+     <section id="general-information-tab-form" class="user-select-none">
+        <form #form="ngForm" (ngSubmit)="onSave()">
+            <div class="row g-3 mb-3">
+                <div class="col-4">
+                    <label class="col-form-label" for="typeInstrumentId">
+                        {{ configuration.language.label.typeInstrument }}
+                    </label>
+                    <app-combo-box
+                        [id]="'instrumentTypeId'"
+                        [(index)]="record.instrumentTypeId"
+                        [required]="true"
+                        [errorMessage]="configuration.language.feedback.required.instrumentTypeId"
+                        [options]="viewModel.instrumentTypes"
+					/>
+                    <input
+						#instrumentTypeId="ngModel"
+						[(ngModel)]="record.instrumentTypeId"
+						name="instrumentTypeId"
+						type="number"
+						required
+                        hidden
+					/>
+                </div>
+
+                <div class="col-4">
+                    <label class="col-form-label" for="instrumentName">
+                        {{ configuration.language.label.nameInstrument }}
+                    </label> 
+                    <input
+						type="text"
+						class="form-control"
+                        [required]="true"
+
+                        [id]="instrumentName"               
+                        name="instrumentName"
+                        #instrumentName="ngModel"
+						[(ngModel)]="record.instrumentName"
+					/>                                      
+                </div>  
+                
+                <div class="col-4">
+                    <label class="col-form-label" for="dateSignature">
+                        {{ configuration.language.label.dateSignature }}
+                    </label>    
+                    <app-date-box
+                        [required]="false"
+                        [startDate]="record.dateSignature"
+                        [byPeriod]="false" 
+                    />
+                    <input
+                        #dateSignature="ngModel"
+                        [(ngModel)]="record.dateSignature"
+                        name="dateSignature"
+                        type="date"
+                        
+                    />                                   
+                </div>                
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-4">
+                    <label class="col-form-label" for="validity">
+                        {{ configuration.language.label.validity }}
+                    </label>
+                    <app-date-box
+                        [id]="'valid'"
+                        [startDate]="record.initialValidity"
+                        [(endDate)]="record.finalValidity"
+                        [byPeriod]="false"
+                    />
+                    <input
+                        #initialValidity="ngModel"
+                        [(ngModel)]="record.initialValidity"
+                        name="initialValidity"
+                        type="date"
+                        
+                    />
+                    <input
+                        #finalValidity="ngModel"
+                        [(ngModel)]="record.finalValidity"
+                        name="finalValidity"
+                        type="date"
+                        
+                    />                  
+                </div>
+                <div class="col-4">
+                    <label class="col-form-label" for="earlyTermination">
+                        {{ configuration.language.label.earlyTermination }}
+                    </label>     
+                    <div class="form-check m-0">
+                        <input
+                            #earlyTermination="ngModel"
+                            [(ngModel)]="record.earlyTermination"
+                            type="checkbox"
+                            name="earlyTermination"
+                            id="earlyTermination"
+                            class="form-check-input"
+                            required
+                        />
+                    </div>              
+                </div> 
+                @if (record.earlyTermination) {
+                    <div class="col-4">
+                        <label class="col-form-label" for="endDate">
+                            {{ configuration.language.label.anticipatedEndDate }}
+                        </label>
+                        <app-date-box
+                            [required]="false"
+                            [startDate]="record.endDate"
+                            [byPeriod]="false" 
+                        />                   
+                    </div>     
+                }                          
+            </div> 
+            
+            <app-button-confirm [isCreation]="viewModel.isCreation" [isDisabled]="!form.valid" />
+        </form>
+     </section>
+    }
+}@placeholder (minimum 500ms) {
+	<app-skeleton [type]="3" />
+}

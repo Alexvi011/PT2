@@ -1,0 +1,265 @@
+@defer {
+	@if (litigation) {
+		<section id="procedure-tab-form" class="user-select-none">
+			<div ngbAccordion [closeOthers]="true">
+				@for (item of detail; track $index) {
+					<div ngbAccordionItem [collapsed]="item.id">
+						<h5 ngbAccordionHeader>
+							<button ngbAccordionButton>
+								{{ configuration.language.label.followupDate }}:
+								{{ item.followupDate | date: configuration.settings.datetime.dateTimeFormat}}
+							</button>
+						</h5>
+						<div ngbAccordionCollapse>
+							<div ngbAccordionBody>
+								<ng-template>
+									<div class="row g-3">
+										@if (viewModel.isFollowupTypeEnabled) {
+											<div class="col-3">
+												<label class="col-form-label" for="det-followupType">
+													{{ configuration.language.label.followupType }}
+												</label>
+												<input
+													[value]="item.followupType"
+													type="text"
+													id="det-followupType"
+													class="form-control"
+													disabled
+												/>
+											</div>
+										}
+
+										@if (viewModel.isNotificationDateEnabled) {
+											<div class="col-3">
+												<label class="col-form-label" for="det-notificationDate">
+													{{ configuration.language.label.notificationDate }}
+												</label>
+												<input
+													[value]="
+														item.notificationDate
+															| date: configuration.settings.datetime.dateTimeFormat
+													"
+													type="text"
+													id="det-notificationDate"
+													class="form-control"
+													disabled
+												/>
+											</div>
+										}
+
+										@if (viewModel.isResolutionDateEnabled) {
+											<div class="col-3">
+												<label class="col-form-label" for="det-resolutionDate">
+													{{ configuration.language.label.resolutionDate }}
+												</label>
+												<input
+													[value]="
+														item.resolutionDate
+															| date: configuration.settings.datetime.dateTimeFormat
+													"
+													type="text"
+													id="det-resolutionDate"
+													class="form-control"
+													disabled
+												/>
+											</div>
+										}
+
+										@if (viewModel.isUndertakenActionsEnabled) {
+											<div class="col-12">
+												<label class="col-form-label" for="det-undertakenActions">
+													{{ configuration.language.label.undertakenActions }}
+												</label>
+												<textarea
+													[value]="item.undertakenActions"
+													type="text"
+													id="det-undertakenActions"
+													class="form-control blocked"
+													disabled
+													[rows]="5"
+												></textarea>
+											</div>
+										}
+									</div>
+								</ng-template>
+							</div>
+						</div>
+					</div>
+				}
+			</div>
+
+			<hr />
+
+			<div class="text-end">
+				<button type="button" class="btn btn-primary ms-2" (click)="showForm = !showForm">
+					<i class="bi bi-plus-lg"></i>
+					{{ configuration.language.button.create }}
+				</button>
+			</div>
+
+			@if (showForm) {
+				<form #form="ngForm" (ngSubmit)="onSave()">
+					<div class="row g-3 mb-3">
+						@if (viewModel.isFollowupTypeEnabled) {
+							<div class="col-3">
+								<label class="col-form-label" for="followupTypeId">
+									{{ configuration.language.label.followupType }}
+								</label>
+								<app-combo-box
+									[id]="'followupTypeId'"
+									[(index)]="record.followupTypeId"
+									[required]="false"
+									[options]="viewModel.followups"
+								/>
+								<input
+									#followupTypeId="ngModel"
+									[(ngModel)]="record.followupTypeId"
+									name="followupTypeId"
+									type="number"
+									hidden
+								/>
+							</div>
+						}
+
+						<div class="col-auto">
+							<label class="col-form-label" for="followup-date">
+								{{ configuration.language.label.followupDate }}
+							</label>
+
+							<div class="d-flex justify-content-start">
+								<app-date-box
+									[id]="'followup-date'"
+									[startDate]="record.followupDate"
+									[byPeriod]="false"
+								/>
+
+								<app-time-box
+									[id]="'followup-time'"
+									[startTime]="record.followupTime"
+									class="ms-3"
+								/>
+							</div>
+
+							<input
+								#followupDate="ngModel"
+								[(ngModel)]="record.followupDate"
+								name="followupDate"
+								type="date"
+								hidden
+							/>
+
+							<input
+								#followupTime="ngModel"
+								[(ngModel)]="record.followupTime"
+								name="followupTime"
+								type="time"
+								hidden
+							/>
+						</div>
+
+						@if (viewModel.isNotificationDateEnabled) {
+							<div class="col-auto">
+								<label class="col-form-label" for="notification-date">
+									{{ configuration.language.label.notificationDate }}
+								</label>
+
+								<div class="d-flex justify-content-start">
+									<app-date-box
+										[id]="'notification-date'"
+										[startDate]="record.notificationDate"
+										[byPeriod]="false"
+									/>
+
+									<app-time-box
+										[id]="'notification-time'"
+										[startTime]="record.notificationTime"
+										class="ms-3"
+									/>
+								</div>
+
+								<input
+									#notificationDate="ngModel"
+									[(ngModel)]="record.notificationDate"
+									name="notificationDate"
+									type="date"
+									hidden
+								/>
+
+								<input
+									#notificationTime="ngModel"
+									[(ngModel)]="record.notificationTime"
+									name="notificationTime"
+									type="time"
+									hidden
+								/>
+							</div>
+						}
+
+						@if (viewModel.isResolutionDateEnabled) {
+							<div class="col-auto">
+								<label class="col-form-label" for="resolution-date">
+									{{ configuration.language.label.resolutionDate }}
+								</label>
+
+								<div class="d-flex justify-content-start">
+									<app-date-box
+										[id]="'resolution-date'"
+										[startDate]="record.resolutionDate"
+										[byPeriod]="false"
+									/>
+
+									<app-time-box
+										[id]="'resolution-time'"
+										[startTime]="record.resolutionTime"
+										class="ms-3"
+									/>
+								</div>
+
+								<input
+									#resolutionDate="ngModel"
+									[(ngModel)]="record.resolutionDate"
+									name="resolutionDate"
+									type="date"
+									hidden
+								/>
+
+								<input
+									#resolutionTime="ngModel"
+									[(ngModel)]="record.resolutionTime"
+									name="resolutionTime"
+									type="time"
+									hidden
+								/>
+							</div>
+						}
+
+						@if (viewModel.isUndertakenActionsEnabled) {
+							<div class="col-12">
+								<label class="col-form-label" for="undertakenActions">
+									{{ configuration.language.label.undertakenActions }}
+								</label>
+								<textarea
+									#undertakenActions="ngModel"
+									[(ngModel)]="record.undertakenActions"
+									type="text"
+									name="undertakenActions"
+									id="undertakenActions"
+									class="form-control blocked"
+									[rows]="5"
+								></textarea>
+							</div>
+						}
+					</div>
+
+					<app-button-confirm
+						[isCreation]="true"
+						(canceling)="onCancel()"
+						[isDisabled]="!form.valid"
+					/>
+				</form>
+			}
+		</section>
+	}
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="3" />
+}

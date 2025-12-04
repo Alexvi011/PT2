@@ -1,0 +1,264 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="05 procedures">
+  <Items>
+    <LogicalFolder Name="Conexiones" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="131.10.1.58:adminsisejucp">
+          <Created>2025-11-24T13:50:51.3384692-06:00</Created>
+          <Type>SQL</Type>
+          <Server>131.10.1.58</Server>
+          <UserName>adminsisejucp</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>SISEJUCP</InitialDB>
+          <LoginTimeout>30</LoginTimeout>
+          <TrustServerCertificate>True</TrustServerCertificate>
+          <EncryptionOption>True</EncryptionOption>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Consultas" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="001 proc_create_table_comment.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>001 proc_create_table_comment.sql</FullPath>
+        </FileNode>
+        <FileNode Name="002 proc_create_column_comment.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>002 proc_create_column_comment.sql</FullPath>
+        </FileNode>
+        <FileNode Name="003 proc_login_sesion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>003 proc_login_sesion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="004 proc_get_home_menu.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>004 proc_get_home_menu.sql</FullPath>
+        </FileNode>
+        <FileNode Name="005 proc_get_home_permisos.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>005 proc_get_home_permisos.sql</FullPath>
+        </FileNode>
+        <FileNode Name="006 proc_val_acceso_a_funcionalidad.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>006 proc_val_acceso_a_funcionalidad.sql</FullPath>
+        </FileNode>
+        <FileNode Name="007 proc_get_tablero_juicios_totales.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>007 proc_get_tablero_juicios_totales.sql</FullPath>
+        </FileNode>
+        <FileNode Name="008 proc_get_tablero_juicios_alto_riesgo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>008 proc_get_tablero_juicios_alto_riesgo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="009 proc_get_tablero_juicios_cuentas_por_cobrar.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>009 proc_get_tablero_juicios_cuentas_por_cobrar.sql</FullPath>
+        </FileNode>
+        <FileNode Name="101 proc_get_perfiles.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>101 proc_get_perfiles.sql</FullPath>
+        </FileNode>
+        <FileNode Name="102 proc_val_perfil_nombre_en_uso.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>102 proc_val_perfil_nombre_en_uso.sql</FullPath>
+        </FileNode>
+        <FileNode Name="103 proc_ins_perfil.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>103 proc_ins_perfil.sql</FullPath>
+        </FileNode>
+        <FileNode Name="104 proc_get_perfil_por_id.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>104 proc_get_perfil_por_id.sql</FullPath>
+        </FileNode>
+        <FileNode Name="105 proc_get_accesos_del_sistema.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>105 proc_get_accesos_del_sistema.sql</FullPath>
+        </FileNode>
+        <FileNode Name="106 proc_upd_perfil.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>106 proc_upd_perfil.sql</FullPath>
+        </FileNode>
+        <FileNode Name="107 proc_val_perfil_en_uso.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>107 proc_val_perfil_en_uso.sql</FullPath>
+        </FileNode>
+        <FileNode Name="108 proc_del_perfil.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>108 proc_del_perfil.sql</FullPath>
+        </FileNode>
+        <FileNode Name="109 proc_get_dropdown_perfiles.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>109 proc_get_dropdown_perfiles.sql</FullPath>
+        </FileNode>
+        <FileNode Name="201 proc_get_usuarios.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>201 proc_get_usuarios.sql</FullPath>
+        </FileNode>
+        <FileNode Name="202 proc_val_usuario_username_en_uso.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>202 proc_val_usuario_username_en_uso.sql</FullPath>
+        </FileNode>
+        <FileNode Name="203 proc_ins_usuario.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>203 proc_ins_usuario.sql</FullPath>
+        </FileNode>
+        <FileNode Name="204 proc_get_usuario_por_id.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>204 proc_get_usuario_por_id.sql</FullPath>
+        </FileNode>
+        <FileNode Name="205 proc_upd_usuario.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>205 proc_upd_usuario.sql</FullPath>
+        </FileNode>
+        <FileNode Name="206 proc_del_usuario.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>206 proc_del_usuario.sql</FullPath>
+        </FileNode>
+        <FileNode Name="207 proc_get_dropdown_usuarios.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>207 proc_get_dropdown_usuarios.sql</FullPath>
+        </FileNode>
+        <FileNode Name="301 proc_get_expedientes.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>301 proc_get_expedientes.sql</FullPath>
+        </FileNode>
+        <FileNode Name="302 proc_del_expediente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>302 proc_del_expediente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="303 proc_ins_expediente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>303 proc_ins_expediente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="304 proc_get_expediente_por_id.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>304 proc_get_expediente_por_id.sql</FullPath>
+        </FileNode>
+        <FileNode Name="305 proc_upd_expediente.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>305 proc_upd_expediente.sql</FullPath>
+        </FileNode>
+        <FileNode Name="306 proc_ins_identificacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>306 proc_ins_identificacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="307 proc_get_identificacion_por_id.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>307 proc_get_identificacion_por_id.sql</FullPath>
+        </FileNode>
+        <FileNode Name="308 proc_upd_identificacion.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>308 proc_upd_identificacion.sql</FullPath>
+        </FileNode>
+        <FileNode Name="401 proc_get_instrumentos.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>401 proc_get_instrumentos.sql</FullPath>
+        </FileNode>
+        <FileNode Name="402 proc_ins_instrumento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>402 proc_ins_instrumento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="403 proc_del_instrumento.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>403 proc_del_instrumento.sql</FullPath>
+        </FileNode>
+        <FileNode Name="404 proc_get_instrumento_por_id.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>404 proc_get_instrumento_por_id.sql</FullPath>
+        </FileNode>
+        <FileNode Name="405 proc_ins_informacion_general.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>405 proc_ins_informacion_general.sql</FullPath>
+        </FileNode>
+        <FileNode Name="406 proc_get_informacion_general_por_id.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:131.10.1.58:False:adminsisejucp</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>131.10.1.58</AssociatedConnSrvName>
+          <AssociatedConnUserName>adminsisejucp</AssociatedConnUserName>
+          <FullPath>406 proc_get_informacion_general_por_id.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Varios" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

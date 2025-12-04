@@ -1,0 +1,13 @@
+@defer {
+	<app-breadcrumb />
+
+	@if (viewModel.datagrid) {
+		<app-data-grid
+			[controller]="viewModel.datagrid"
+			(querying)="onQuery()"
+			(delete)="onDelete($event)"
+		/>
+	}
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="1" />
+}

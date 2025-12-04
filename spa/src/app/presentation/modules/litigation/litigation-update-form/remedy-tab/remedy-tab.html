@@ -1,0 +1,184 @@
+@defer {
+	@if (litigation) {
+		<section id="remedy-tab-form" class="user-select-none">
+			<div ngbAccordion [closeOthers]="true">
+				@for (item of detail; track item.id) {
+					<div ngbAccordionItem [collapsed]="item.id == 0">
+						<h5 ngbAccordionHeader>
+							<button ngbAccordionButton>
+								{{ item.number }}
+							</button>
+						</h5>
+						<div ngbAccordionCollapse>
+							<div ngbAccordionBody>
+								<ng-template>
+									<div class="row g-3">
+										<div class="col-12">
+											<label class="col-form-label" for="det-appeal">
+												{{ configuration.language.label.appeal }}
+											</label>
+											<textarea
+												[value]="item.appeal"
+												type="text"
+												id="det-appeal"
+												class="form-control blocked"
+												disabled
+												[rows]="5"
+											></textarea>
+										</div>
+
+										<div class="col-3">
+											<label class="col-form-label" for="det-proceduralStatus">
+												{{ configuration.language.label.proceduralStatus }}
+											</label>
+											<input
+												[value]="item.proceduralStatus"
+												type="text"
+												id="det-proceduralStatus"
+												class="form-control"
+												disabled
+											/>
+										</div>
+
+										<div class="col-3">
+											<label class="col-form-label" for="det-judicialAuthority">
+												{{ configuration.language.label.judicialAuthority }}
+											</label>
+											<input
+												[value]="item.judicialAuthority"
+												type="text"
+												id="det-judicialAuthority"
+												class="form-control"
+												disabled
+											/>
+										</div>
+
+										<div class="col-3">
+											<label class="col-form-label" for="det-resolution-date">
+												{{ configuration.language.label.resolutionDate }}
+											</label>
+											<input
+												[value]="
+													item.resolution | date: configuration.settings.datetime.dateTimeFormat
+												"
+												type="text"
+												id="det-resolution-date"
+												class="form-control"
+												disabled
+											/>
+										</div>
+									</div>
+								</ng-template>
+							</div>
+						</div>
+					</div>
+				}
+			</div>
+
+			@if (this.viewModel.permission.create) {
+				<hr />
+
+				<div class="text-end">
+					<button type="button" class="btn btn-primary ms-2" (click)="showForm = !showForm">
+						<i class="bi bi-plus-lg"></i>
+						{{ configuration.language.button.create }}
+					</button>
+				</div>
+
+				@if (showForm) {
+					<form #form="ngForm" (ngSubmit)="onSave()">
+						<div class="row g-3 mb-3">
+							<div class="col-9">
+								<label class="col-form-label" for="appeal">
+									{{ configuration.language.label.appeal }}
+								</label>
+								<textarea
+									#appeal="ngModel"
+									[(ngModel)]="record.appeal"
+									type="text"
+									name="appeal"
+									id="appeal"
+									class="form-control blocked"
+									[rows]="5"
+								></textarea>
+							</div>
+
+							<div class="col-3">
+								<label class="col-form-label" for="judicialAuthorityId">
+									{{ configuration.language.label.judicialAuthority }}
+								</label>
+								<app-combo-box
+									[id]="'judicialAuthorityId'"
+									[(index)]="record.judicialAuthorityId"
+									[required]="false"
+									[options]="viewModel.judicialAuthorities"
+								/>
+								<input
+									#judicialAuthorityId="ngModel"
+									[(ngModel)]="record.judicialAuthorityId"
+									name="judicialAuthorityId"
+									type="number"
+									hidden
+								/>
+							</div>
+
+							<div class="col-3">
+								<label class="col-form-label" for="number">
+									{{ configuration.language.label.number }}
+								</label>
+								<input
+									#number="ngModel"
+									[(ngModel)]="record.number"
+									type="text"
+									name="number"
+									id="number"
+									class="form-control"
+								/>
+							</div>
+
+							<div class="col-3">
+								<label class="col-form-label" for="procedural-satus">
+									{{ configuration.language.label.proceduralStatus }}
+								</label>
+								<input
+									#proceduralStatus="ngModel"
+									[(ngModel)]="record.proceduralStatus"
+									type="text"
+									name="proceduralStatus"
+									id="procedural-satus"
+									class="form-control"
+								/>
+							</div>
+
+							<div class="col-auto">
+								<label class="col-form-label" for="resolution-date">
+									{{ configuration.language.label.resolutionDate }}
+								</label>
+								<app-date-box
+									[id]="'resolution-date'"
+									[startDate]="record.resolutionDate"
+									[byPeriod]="false"
+								/>
+								<input
+									#resolutionDate="ngModel"
+									[(ngModel)]="record.resolutionDate"
+									name="resolutionDate"
+									type="date"
+									hidden
+								/>
+							</div>
+						</div>
+
+						<app-button-confirm
+							[isCreation]="true"
+							(canceling)="onCancel()"
+							[isDisabled]="!form.valid"
+						/>
+					</form>
+				}
+			}
+		</section>
+	}
+} @placeholder (minimum 500ms) {
+	<app-skeleton [type]="3" />
+}

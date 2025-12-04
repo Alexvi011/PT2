@@ -1,0 +1,57 @@
+.road-alert {
+	animation: roadAlert 4s ease-in-out;
+}
+
+@keyframes roadAlert {
+	0% {
+		opacity: 0;
+		transform: translateY(0);
+	}
+
+	30% {
+		opacity: 1;
+		transform: translateY(2.25rem);
+	}
+
+	70% {
+		opacity: 1;
+		transform: translateY(2.25rem);
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateY(0);
+	}
+}
+
+.alert-progress {
+	position: relative;
+	width: 100%;
+	height: 0.25rem;
+	transform: scaleX(0);
+	transform-origin: left;
+	border-radius: var(--bs-border-radius);
+	animation: progressAlert 2s linear 1s;
+}
+
+.alert-progress-info {
+	background: linear-gradient(to right, #3498dbd6, #1b4f72);
+}
+
+.alert-progress-success {
+	background: linear-gradient(to right, #029202d6, #0c6251);
+}
+
+.alert-progress-warning {
+	background: linear-gradient(to right, #f39c12d6, #7e5109);
+}
+
+.alert-progress-danger {
+	background: linear-gradient(to right, #e74c3cd6, #78281f);
+}
+
+@keyframes progressAlert {
+	to {
+		transform: scaleX(1);
+	}
+}

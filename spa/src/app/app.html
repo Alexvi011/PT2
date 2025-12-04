@@ -1,0 +1,23 @@
+<div class="alert-layout">
+	<app-alert />
+</div>
+
+@if (spinner.visually()) {
+	<div class="spinner-layout">
+		<app-spinner [class.spinner-animate]="spinner.visually()" />
+	</div>
+}
+
+<main id="main-contentainer" class="user-select-none d-block vh-100 w-100">
+	@if (storage.isUserLogged) {
+		<app-header />
+
+		<section id="single-page-application" class="container-fluid py-3">
+			<router-outlet />
+		</section>
+	} @else {
+		<router-outlet />
+	}
+
+	<app-footer />
+</main>

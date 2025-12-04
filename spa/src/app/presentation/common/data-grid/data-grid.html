@@ -1,0 +1,331 @@
+<section id="data-table" class="mb-3">
+	<div class="card border-0">
+		<div class="card-header bg-transparent border-0 px-0">
+			<div class="hstack gap-3">
+				<button
+					class="btn btn-primary"
+					type="button"
+					(click)="controller.onReset(); onQuerying()"
+					ngbTooltip="{{ configuration.language.tooltip.reset }}"
+					placement="top"
+					container="body"
+					[openDelay]="500"
+				>
+					<span class="visually-hidden">{{ configuration.language.button.reset }}</span>
+					<i class="bi bi-arrow-clockwise"></i>
+				</button>
+
+				<div>
+					<label for="search" class="visually-hidden">
+						{{ configuration.language.label.search }}
+					</label>
+					<div class="input-group">
+						<span class="input-group-text">
+							<i class="bi bi-search"></i>
+						</span>
+
+						<input
+							[(ngModel)]="controller.search"
+							type="text"
+							class="form-control"
+							id="search-query"
+							[maxlength]="50"
+							placeholder="{{ configuration.language.placeholder.search }}"
+						/>
+
+						<button
+							class="btn btn-eraser"
+							type="button"
+							(click)="onQuerying(true, '')"
+							ngbTooltip="{{ configuration.language.tooltip.clearSearch }}"
+							placement="top"
+							container="body"
+							[openDelay]="500"
+						>
+							<span class="visually-hidden">
+								{{ configuration.language.button.clearSearch }}
+							</span>
+							<i class="bi bi-eraser-fill"></i>
+						</button>
+					</div>
+				</div>
+
+				<div class="ms-auto">
+					@if (controller.permissions.create) {
+						<button
+							type="button"
+							class="btn btn-primary ms-2"
+							(click)="onCreate()"
+							ngbTooltip="{{ configuration.language.tooltip.create }}"
+							placement="top"
+							container="body"
+							[openDelay]="500"
+						>
+							<i class="bi bi-plus-lg"></i>
+
+							{{ configuration.language.button.create }}
+						</button>
+					}
+				</div>
+			</div>
+		</div>
+
+		<div class="card-body px-0">
+			<div
+				class="table-responsive table-responsive-vertical border rounded"
+				[style]="configuration.settings.grid.height"
+			>
+				<table
+					class="table table-borderless align-middle m-0"
+					[class.table-hover]="controller.anyRows"
+				>
+					<thead class="table-dark-black text-start user-select-none">
+						<tr>
+							@for (cell of controller.entityConfig; track $index) {
+								<th class="align-middle text-truncate" [class.cursor-pointer]="cell.canSorted">
+									@switch (cell.canSorted) {
+										@case (true) {
+											<span
+												class="d-block cursor-pointer"
+												[column]="cell.property"
+												(sorting)="controller.onSort($event)"
+												(click)="onQuerying(false)"
+												(keyup)="onQuerying(false)"
+											>
+												<span [innerHTML]="cell.name"></span>
+												<i
+													class="ms-1 bi"
+													[class.bi-dash]="
+														controller.sortIco ||
+														controller.sortIco == '' ||
+														controller.sortIco == cell.property
+													"
+													[class.bi-sort-down-alt]="controller.sortIco == cell.property + 'asc'"
+													[class.bi-sort-down]="controller.sortIco == cell.property + 'desc'"
+												></i>
+											</span>
+										}
+										@case (false) {
+											<span class="d-block cursor-default">
+												{{ cell.name }}
+											</span>
+										}
+									}
+								</th>
+							}
+
+							<th class="align-middle text-truncate column-action-width">
+								<span class="d-block cursor-default">
+									{{ configuration.language.title.actions }}
+								</span>
+							</th>
+						</tr>
+					</thead>
+
+					<tbody class="user-select-none">
+						@if (!controller.anyRows) {
+							<tr>
+								<td
+									[attr.colSpan]="controller.entityConfig.length + 1"
+									class="text-center cursor-default"
+								>
+									<span class="text-body-tertiary">
+										{{ configuration.language.title.dataEmpty }}
+									</span>
+								</td>
+							</tr>
+						} @else {
+							@for (row of controller.rows; track $index) {
+								<tr (mouseenter)="onMouseEnter(row)">
+									@for (cell of controller.entityConfig; track $index) {
+										<td class="align-middle p-3 {{ cell.cssAlignment }}">
+											@switch (cell.type) {
+												@case ("boolean") {
+													<span class="text-truncate">
+														{{
+															row[cell.property]
+																? configuration.language.label.yes
+																: configuration.language.label.no
+														}}
+													</span>
+												}
+												@case ("integer") {
+													<span class="text-truncate">
+														{{ row[cell.property] }}
+													</span>
+												}
+												@case ("decimal") {
+													<span class="text-truncate">
+														{{ row[cell.property] | number: "1.2-2" }}
+													</span>
+												}
+												@case ("rational") {
+													<span class="text-truncate">
+														{{ row[cell.property] | number: "1.2-6" }}
+													</span>
+												}
+												@case ("currency") {
+													<span class="text-truncate">
+														{{ row[cell.property] | currency }}
+													</span>
+												}
+												@case ("date") {
+													<span class="text-truncate">
+														{{
+															row[cell.property] | date: configuration.settings.datetime.dateFormat
+														}}
+													</span>
+												}
+												@case ("time") {
+													<span class="text-truncate">
+														{{
+															row[cell.property] | date: configuration.settings.datetime.timeFormat
+														}}
+													</span>
+												}
+												@case ("datetime") {
+													<span class="text-truncate">
+														{{
+															row[cell.property]
+																| date: configuration.settings.datetime.dateTimeFormat
+														}}
+													</span>
+												}
+												@default {
+													<span
+														class="d-block text-truncate text-wrap"
+														[innerHtml]="row[cell.property]"
+													></span>
+												}
+											}
+										</td>
+									}
+									@if (showColumnActions) {
+										<td>
+											<div class="hstack">
+												@if (controller.permissions.detail) {
+													<button
+														type="button"
+														class="btn btn-sm btn-secondary mx-1"
+														(click)="onUpdate()"
+														ngbTooltip="{{ configuration.language.tooltip.detail }}"
+														placement="top"
+														container="body"
+														[openDelay]="500"
+													>
+														<span class="visually-hidden">
+															{{ configuration.language.button.detail }}
+														</span>
+														<i class="bi bi-eye-fill"></i>
+													</button>
+												}
+												@if (controller.permissions.update) {
+													<button
+														type="button"
+														class="btn btn-sm btn-secondary mx-1"
+														(click)="onUpdate()"
+														ngbTooltip="{{ configuration.language.tooltip.update }}"
+														placement="top"
+														container="body"
+														[openDelay]="500"
+													>
+														<span class="visually-hidden">
+															{{ configuration.language.button.update }}
+														</span>
+														<i class="bi bi-pencil-fill"></i>
+													</button>
+												}
+												@if (controller.permissions.delete) {
+													<button
+														type="button"
+														class="btn btn-sm btn-secondary mx-1"
+														(click)="onOpenModal(modalConfirmation)"
+														ngbTooltip="{{ configuration.language.tooltip.delete }}"
+														placement="top"
+														container="body"
+														[openDelay]="500"
+													>
+														<span class="visually-hidden">
+															{{ configuration.language.button.delete }}
+														</span>
+														<i class="bi bi-trash2-fill"></i>
+													</button>
+												}
+											</div>
+										</td>
+									}
+								</tr>
+							}
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<div class="card-footer bg-transparent border-0 px-0">
+			<div class="hstack gap-3">
+				<div>
+					<label for="pageSize" class="visually-hidden">
+						{{ configuration.language.label.pageSize }}
+					</label>
+					<select
+						[(ngModel)]="controller.pageSize"
+						name="pageSize"
+						id="pageSize"
+						class="form-select user-select-none"
+						(change)="onQuerying()"
+						[disabled]="!controller.anyRows"
+						ngbTooltip="{{ configuration.language.tooltip.pageSize }}"
+						placement="top"
+						container="body"
+						[openDelay]="500"
+					>
+						@for (size of controller.pageSizes; track $index) {
+							<option [ngValue]="size">{{ size }}</option>
+						}
+					</select>
+				</div>
+
+				<div class="ms-auto">
+					<ngb-pagination
+						[(page)]="controller.pageNumber"
+						[pageSize]="controller.pageSize"
+						[collectionSize]="controller.total"
+						[directionLinks]="controller.prevNextBtnEnabled"
+						[boundaryLinks]="controller.firstLastBtnEnabled"
+						[maxSize]="controller.maxSize"
+						[rotate]="true"
+						[ellipses]="false"
+						(pageChange)="onQuerying(false)"
+					>
+						<ng-template ngbPaginationFirst>
+							<i class="bi bi-chevron-double-left"></i>
+						</ng-template>
+						<ng-template ngbPaginationPrevious>
+							<i class="bi bi-chevron-left"></i>
+						</ng-template>
+						<ng-template ngbPaginationNext>
+							<i class="bi bi-chevron-right"></i>
+						</ng-template>
+						<ng-template ngbPaginationLast>
+							<i class="bi bi-chevron-double-right"></i>
+						</ng-template>
+					</ngb-pagination>
+				</div>
+			</div>
+		</div>
+	</div>
+	@if (controller.anyRows) {
+		<p class="m-0 px-2 py-1 user-select-none text-end text-body-tertiary">
+			{{ controller.legend }}
+		</p>
+	}
+</section>
+
+<ng-template #modalConfirmation let-d="dismiss">
+	<app-modal-confirm
+		[type]="'delete'"
+		(confirm)="onDelete(); d()"
+		(scape)="d()"
+	></app-modal-confirm>
+</ng-template>
